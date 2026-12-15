@@ -386,8 +386,8 @@ class Handler(BaseHTTPRequestHandler):
                 else:
                     # no voice yet: the pen keeps its own clock and never waits for one,
                     # and a lesson is paced to finish inside about a minute
-                    dur = max(1.4, min(5.5, len(say) / 22.0))
-                    span = max(0.8, min(2.4, dur * 0.5))
+                    dur = max(1.0, min(3.2, len(say) / 26.0))
+                    span = max(0.7, min(1.8, dur * 0.5))
                 mine = by_beat.get(bi, [])
                 step = span / max(1, len(mine))
                 for k, it in enumerate(mine):
@@ -399,7 +399,7 @@ class Handler(BaseHTTPRequestHandler):
                 if rest > 0:
                     # the sentence finishes before the next idea, but never at the price
                     # of a board that sits still
-                    time.sleep(min(rest, 8.0 if share else 3.5))
+                    time.sleep(min(rest, 8.0 if share else 1.8))
             emit({"event": "SEGMENT_END", "i": i + 1, "n": len(segments)})
 
         emit({"event": "DONE", "segments": len(segments),
