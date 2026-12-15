@@ -236,8 +236,9 @@
     const pad = Math.max(12, Math.round(b[2] * 0.05));
     const maxW = (run.width || b[2] - 2 * pad);
     const full = (text.runs || []).map(r => r.text).join('\n');
-    const shown = full.slice(0, Math.round(full.length * p));
-    const lines = wrap(shown, maxW);
+    /* the line breaks come from the whole string and never from the partial one:
+       re-wrapping mid-reveal moved the words of a long box between frames */
+    const lines = it._lines || (it._lines = wrap(full, maxW));
     const lineH = (run.size || 19) * 1.55;
     const size = run.size || 19;
     const xRight = b[0] + b[2] - pad;
@@ -271,8 +272,12 @@
       ctx.restore();
     }
     let y = y0;
+    let left = Math.round(full.replace(/\n/g, '').length * p);
     for (const line of lines) {
-      ctx.fillText(line, xRight, y);
+      if (left <= 0) break;
+      const part = left >= line.length ? line : line.slice(0, left);
+      left -= line.length;
+      if (part) ctx.fillText(part, xRight, y);
       y += lineH;
     }
     if (hasRule) {
@@ -808,6 +813,7 @@
         break;
       case 'ITEM': {
         dropCover();
+        if (items.some(function (x) { return x.id === ev.item.id; })) break;
         const it = { id: ev.item.id, bounds: ev.item.bounds, marks: ev.item.marks,
                      started: performance.now() };
         it.paint = function () { paintItem(it, performance.now()); };
