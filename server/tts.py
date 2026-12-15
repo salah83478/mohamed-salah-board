@@ -331,8 +331,8 @@ def choose_engine():
         if _engine_choice == 'none' and (time.time() - _engine_at[0]) < ENGINE_RETRY_S:
             return 'none'      # try again shortly; a boot-time refusal is not final
         PROBE.clear()
-        if KEY_POOL and GEMINI_TTS and _probe_gemini():
-            _engine_choice = 'gemini'
+        if KEY_POOL and GEMINI_TTS and usable_keys('tts') and _probe_gemini():
+            _engine_choice = 'gemini'   # a spent pool must not be chosen at all
         elif edge_bin() and _probe_edge():
             _engine_choice = 'edge'
         else:
@@ -599,7 +599,21 @@ def synth_lesson(texts, engine=None, tag=None):
                     [len(t) / float(total) * secs if t else 0.0 for t in lines])
     joined = "\n".join(spoken)
     total_chars = sum(len(t) for t in spoken) or 1
-    url, secs = synth(joined, engine)
+    try:
+        url, secs = synth(joined, engine)
+    except Exception as e:                       # noqa: BLE001 - a voice must not kill a lesson
+        if engine == 'gemini' and edge_bin():
+            # the pool can be spent mid-day while its seeded probe still passes
+            print("tts: gemini failed (%r), speaking with edge" % (e,), flush=True)
+            global _engine_choice
+            _engine_choice = 'edge'
+            engine = 'edge'
+            if tag:
+                name = _key(tag, 'lesson-edge')
+                ext = '.mp3'
+            url, secs = synth(joined, engine)
+        else:
+            raise
     if tag:
         try:
             src = os.path.join(CACHE, os.path.basename(url))
