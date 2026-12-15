@@ -298,24 +298,74 @@ def figure_block(page, b, pid, kind):
                               "M%d %d m-18 0 a18 18 0 1 0 36 0 a18 18 0 1 0 -36 0" % (cx, cy),
                               color="#e03131", width=3, fill=True))
     elif kind in ("chart", "barchart", "piechart", "linechart", "graph", "plot", "geometry"):
-        out.append(_rule_item(pid + "ax", x, y, w,
-                              "M%d %d L%d %d L%d %d" % (x + 70, y + 30, x + 70, y + h - 50,
-                                                        x + w - 40, y + h - 50), width=3))
-        heights = [0.35, 0.6, 0.45, 0.8, 0.55]
-        bw = (w - 140) / 6.0
-        for i, v in enumerate(heights):
-            bx = x + 84 + i * bw
-            top = y + h - 50 - v * (h - 110)
-            out.append(_rule_item(pid + "b%d" % i, x, y, w,
-                                  "M%.0f %.0f h%.0f v%.0f h-%.0f z" % (bx, top, bw - 14,
-                                                                     (y + h - 50) - top, bw - 14),
-                                  color="#4dabf7", width=2, fill=True))
+        # never an invented chart: the values come from the lesson's own relation,
+        # and when there is no relation to read, there is no figure
+        series, how = relation_series(b.get("_eq") or "")
+        if not series:
+            page.y -= h + GAP
+            return None
+        return plot_block(page, b, pid, series, label, kind)
     else:                      # code / work / solution / anything raw
         out.append(_rule_item(pid + "fr", x, y, w,
                               "M%d %d h%d v%d h-%d z" % (x, y, w, h, w), color="#868e96", width=2))
         if label:
             out.append(_text_item(pid + "t", x, y, w, h, label, size=28))
         return out
+    if label:
+        out.append(_text_item(pid + "t", x, y, w, 60, label, size=26, align="center"))
+    return out
+
+
+def relation_series(eq_text, n=6):
+    """Read a plottable relation out of the lesson's own equation.
+
+    A chart that disagrees with the sentence above it is worse than no chart, so the
+    values are computed here from the formula the lesson is teaching, and a figure
+    whose data cannot be derived is not drawn at all. Only shapes whose direction is
+    unambiguous are accepted: inverse square, inverse, square, linear.
+    """
+    import re as _re
+    t = str(eq_text or "").strip().lower().replace("²", "^2").replace("٣", "3")
+    if "=" not in t or "/" not in t and "*" not in t and "×" not in t:
+        return None, ""
+    rhs = t.split("=", 1)[1]
+    xs = list(range(1, n + 1))
+    if _re.search(r"/\s*[a-z\u0621-\u064a][\w]*\s*\^\s*2", rhs):
+        return [(x, 1.0 / (x * x)) for x in xs], "1/r²"
+    if _re.search(r"/\s*[a-z\u0621-\u064a][\w]*", rhs):
+        return [(x, 1.0 / x) for x in xs], "1/r"
+    if _re.search(r"[a-z\u0621-\u064a][\w]*\s*\^\s*2\s*$", rhs):
+        return [(x, float(x * x)) for x in xs], "r²"
+    if _re.search(r"[×*]\s*[a-z\u0621-\u064a][\w]*\s*$", rhs):
+        return [(x, float(x)) for x in xs], "r"
+    return None, ""
+
+
+def plot_block(page, b, pid, series, label, kind="line"):
+    """A real plot: the axes, the curve computed from the relation, and its label."""
+    x, y, w, h = _fig_frame(page, b)
+    out = []
+    left, bottom, top, right = x + 70, y + h - 50, y + 30, x + w - 40
+    out.append(_rule_item(pid + "ax", x, y, w,
+                          "M%d %d L%d %d L%d %d" % (left, top, left, bottom, right, bottom),
+                          width=3))
+    if not series:
+        if label:
+            out.append(_text_item(pid + "t", x, y, w, 60, label, size=26, align="center"))
+        return out
+    ys = [v for _x, v in series]
+    ymax = max(ys) or 1.0
+    pts = []
+    for i, (xv, yv) in enumerate(series):
+        px = left + (right - left) * i / max(1, len(series) - 1)
+        py = bottom - (bottom - top) * (yv / ymax)
+        pts.append((px, py))
+    d = "M%.1f %.1f " % pts[0] + " ".join("L%.1f %.1f" % p for p in pts[1:])
+    out.append(_rule_item(pid + "c", x, y, w, d, color="#1c7ed6", width=4))
+    for i, (px, py) in enumerate(pts):
+        out.append(_rule_item(pid + "p%d" % i, x, y, w,
+                              "M%.0f %.0f m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0" % (px, py),
+                              color="#e8590c", width=2, fill=True))
     if label:
         out.append(_text_item(pid + "t", x, y, w, 60, label, size=26, align="center"))
     return out
@@ -420,6 +470,14 @@ def compile_lesson(lesson, y_start=110):
     so the voice, the pacing and the pen all keep working exactly as before.
     """
     steps = lesson.get("steps") if isinstance(lesson, dict) else lesson
+    # the equation the lesson teaches, so a plot can be computed from it
+    eq = ""
+    for st in steps or []:
+        if not isinstance(st, dict):
+            continue
+        for b in (st.get("draw") or st.get("blocks") or st.get("visuals") or []):
+            if isinstance(b, dict) and _kind(b) in ("equation", "math", "formula"):
+                eq = eq or str(b.get("text") or b.get("tex") or b.get("latex") or "")
     page = Page(y_start)
     beats = []
     for si, st in enumerate(steps or []):
@@ -431,6 +489,8 @@ def compile_lesson(lesson, y_start=110):
             draw = [draw]
         items = []
         for bi, b in enumerate(draw):
+            if isinstance(b, dict):
+                b.setdefault("_eq", eq)
             got = compile_block(page, b, "i%d_%d" % (si, bi))
             if got:
                 items.extend(got)
