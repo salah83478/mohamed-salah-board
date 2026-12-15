@@ -242,6 +242,10 @@ def _ask_pollinations(question, system=None, max_tokens=1400, timeout=45, attemp
             detail = e.read()[:160].decode("utf-8", "replace")
             last = PlannerError("rate_limited" if e.code in (402, 429) else "model_error",
                                 "الموديل المجاني مشغول (%s). جرّب تاني بعد شوية أو استخدم الدرس التجريبي." % e.code)
+            if e.code == 404 and len(POLL_MODELS) > 1:
+                POLL_MODELS.append(POLL_MODELS.pop(0))
+                body["model"] = POLL_MODELS[0]
+                continue
             if e.code == 400 and b"Invalid model" in detail.encode("utf-8", "replace"):
                 # a retired alias: move to the next name in the list and try again
                 if len(POLL_MODELS) > 1:
@@ -645,7 +649,7 @@ def _first_plan(lesson, on_slow=None, compact=False):
             with lock:
                 why.append("%s: %s" % (name, e.message))
             return
-        segs = data.get("segments") if isinstance(data, dict) else data
+        segs = (data.get("segments") or data.get("steps")) if isinstance(data, dict) else data
         if not segs:
             with lock:
                 why.append("%s: مفيش اجزاء" % name)
@@ -700,8 +704,10 @@ def _first_plan(lesson, on_slow=None, compact=False):
         try:
             raw = _ask_groq(lesson, sys_comp)
             data = _parse_json(raw) if raw else None
-            if data and (data.get("segments") or isinstance(data, list)):
+            if isinstance(data, dict) and (data.get("segments") or data.get("steps")):
                 return data, "groq"
+            if isinstance(data, list) and data:
+                return {"steps": data}, "groq"
         except Exception as e:                    # noqa: BLE001
             print("plan groq failed: %r" % (e,), flush=True)
             with lock:
