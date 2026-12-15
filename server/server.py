@@ -165,6 +165,15 @@ class Handler(BaseHTTPRequestHandler):
                     except Exception:
                         pass
                     return
+            if p == "/plan-dump":
+                b = self.body()
+                q = (b.get("question") or "").strip()[:1000]
+                if not q:
+                    return self.send_json({"error": "bad_request"}, 400)
+                segs, why = lesson.plan_whole_lesson(q, (b.get("subject") or "")[:120],
+                                                     (b.get("track") or "")[:120])
+                return self.send_json({"question": q, "segments": segs, "why": why or "",
+                                       "backend": getattr(lesson, "LAST_BACKEND", None)})
             m = re.fullmatch(r"/whiteboard-sessions/([0-9a-f-]{36})/ink", p)
             if m:
                 g = self.body().get("group") or self.body()
@@ -245,16 +254,39 @@ class Handler(BaseHTTPRequestHandler):
         # the curriculum lesson the student tapped: the same lesson replays with the same
         # words and the same track, at no model call and no voice request
         tag = "|".join([subject, track, question])[:200]
+        cached = None
+        offline_why = ""
         try:
             cached = tts.lesson_cache_get(tag)
             if cached:
                 segments = cached["plan"]
-                offline_why = ""
-                print("lesson cache hit: %s" % tag[:60], flush=True)
+                print("lesson cache hit (plan+voice): %s" % tag[:60], flush=True)
             else:
-                # one model call for the whole lesson: 1 call, not 1 + N, nothing left to fail midway
-                whole, offline_why = lesson.plan_whole_lesson(question, subject, track)
-                segments = [{"title": g["title"], "beats": g["beats"]} for g in whole]
+                # the warm plan: a lesson planned before is drawn from disk, no model call
+                segments = lesson.plan_cache_get(tag)
+                if segments:
+                    print("warm plan hit: %s" % tag[:60], flush=True)
+                else:
+                    def slow_note():
+                        emit({"event": "NOTE",
+                              "text": "الموديل بيفكر… أول صندوق هيظهر على السبورة"})
+                    whole, offline_why = lesson.plan_whole_lesson(
+                        question, subject, track, on_slow=slow_note, compact=True)
+                    segments = [{"title": g["title"], "beats": g["beats"]} for g in whole]
+                    if not offline_why:
+                        lesson.plan_cache_set(tag, segments)
+                        # and the detailed lesson is fetched in the background, so the next
+                        # time he opens this exact lesson it is both deep and instant
+                        def deepen():
+                            try:
+                                deep, why2 = lesson.plan_whole_lesson(question, subject, track)
+                                if not why2:
+                                    lesson.plan_cache_set(tag, [{"title": g["title"], "beats": g["beats"]}
+                                                                for g in deep])
+                                    print("deep plan cached: %s" % tag[:50], flush=True)
+                            except Exception as e2:          # noqa: BLE001
+                                print("deep plan failed: %r" % (e2,), flush=True)
+                        threading.Thread(target=deepen, daemon=True).start()
         except Exception as e:                       # noqa: BLE001 - the student gets a reason
             traceback.print_exc()
             hb_stop.set()
@@ -280,6 +312,12 @@ class Handler(BaseHTTPRequestHandler):
         hb_stop.set()
         emit({"event": "PLAN", "segments": [{"i": i + 1, "title": g["title"]}
                                             for i, g in enumerate(segments)]})
+        if offline_why:
+            # the pen still draws, and the board says in Arabic why the lesson is thin.
+            # the technical reason stays in the log: the student needs a sentence, not a trace
+            self.log_message("plan offline: %s", offline_why)
+            emit({"event": "ERROR",
+                  "reason": "الموديل مش راضي يرد دلوقتي، فالدرس ده مختصر. جرّب تاني بعد دقيقة."})
         threading.Thread(target=decide_voice, daemon=True).start()
 
         # one TTS call for the whole lesson: one request, one continuous track
@@ -341,9 +379,16 @@ class Handler(BaseHTTPRequestHandler):
                 emit({"event": "SPEECH", "speechIndex": bi, "text": say})
                 # pace the pen to the voice when its length is known by now, else estimate;
                 # either way nothing here waits for synthesis
-                dur = voice_box["shares"].get((i, bi)) or max(1.6, min(9.0, len(say) / 13.0))
+                share = voice_box["shares"].get((i, bi))
+                if share:
+                    dur = share                      # the voice is known: keep the pen on it
+                    span = max(1.0, min(3.4, dur * 0.55))
+                else:
+                    # no voice yet: the pen keeps its own clock and never waits for one,
+                    # and a lesson is paced to finish inside about a minute
+                    dur = max(1.4, min(5.5, len(say) / 22.0))
+                    span = max(0.8, min(2.4, dur * 0.5))
                 mine = by_beat.get(bi, [])
-                span = max(1.0, min(3.4, dur * 0.55))
                 step = span / max(1, len(mine))
                 for k, it in enumerate(mine):
                     time.sleep(step if k else min(0.45, step))
@@ -352,7 +397,9 @@ class Handler(BaseHTTPRequestHandler):
                     emit({"event": "ITEM", "item": it, "lineIndex": k})
                 rest = dur - (time.time() - beat_t0)
                 if rest > 0:
-                    time.sleep(min(rest, 9.0))     # the sentence finishes before the next idea
+                    # the sentence finishes before the next idea, but never at the price
+                    # of a board that sits still
+                    time.sleep(min(rest, 8.0 if share else 3.5))
             emit({"event": "SEGMENT_END", "i": i + 1, "n": len(segments)})
 
         emit({"event": "DONE", "segments": len(segments),

@@ -225,6 +225,10 @@
 
     const run = (text.runs || [])[0] || { size: 19 };
     ctx.save();
+    /* the mark carries direction:rtl, so the canvas must lay the paragraph out the
+       same way the rest of the app does, or a line that starts with a number or a
+       latin letter gets an ltr base and its words come out mirrored */
+    ctx.direction = (text.direction === 'ltr') ? 'ltr' : 'rtl';
     ctx.font = (run.size || 19) + 'px "Lawha Hand", "Lawha Rounded", Tahoma, sans-serif';
     ctx.fillStyle = text.color || '#141a26';
     ctx.textAlign = 'right';
@@ -627,18 +631,49 @@
   let segments = [], segNow = -1, paused = false, pauseAudio = false;
   let deviceVoice = false;   /* one voice for the whole lesson: the device's, when the host has none */
   let audioMap = {}, speechNow = -1, lastFail = '';
+  let coverItem = null;   /* the topic, painted the moment he taps */
 
   function arNum(n) {
     return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
   }
   function showPart(i, n, title) {
     barEl.classList.remove('hidden');
-    partEl.textContent = 'الجزء ' + arNum(i) + ' من ' + arNum(n);
+    partEl.textContent = n ? ('الجزء ' + arNum(i) + ' من ' + arNum(n)) : ('الجزء ' + arNum(i));
     partTitleEl.textContent = title || '';
     backBtn.disabled = i <= 1;
   }
   function hideBar() { barEl.classList.add('hidden'); }
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  /* the tap paints the topic at once: a board is never blank while a model thinks.
+     The first real box replaces it, so nothing is drawn twice. */
+  function paintCover(text) {
+    const t = String(text || '').trim();
+    if (!t) return;
+    const x = 72, y = 110, w = 594, h = 30 * 2 + 50;
+    const it = {
+      id: 'cover', bounds: [x, y, w, h], started: performance.now(),
+      marks: [
+        { kind: 'FILL', color: '#dbe9ff', opacity: 1,
+          path: 'M' + x + ' ' + y + 'h' + w + 'v' + h + 'h-' + w + 'z' },
+        { kind: 'TEXT', color: '#141a26', direction: 'rtl', characters: t.length,
+          hasHalo: true, hand: true,
+          runs: [{ text: t, at: [x + 30, y + 30], width: w - 60, size: 32, font: 'hand' }],
+          rules: [{ from: [x + 30, y + h - 28], to: [x + w - 30, y + h - 28], width: 3, at: 0 }] }
+      ]
+    };
+    it.paint = function () { paintItem(it, performance.now()); };
+    coverItem = it;
+    items.push(it);
+    focusItem = it; following = true;
+    request();
+  }
+  function dropCover() {
+    if (!coverItem) return;
+    const k = items.indexOf(coverItem);
+    if (k >= 0) items.splice(k, 1);
+    coverItem = null;
+  }
 
   async function runLesson(question, meta) {
     unlockAudio();          /* still inside the tap that started the lesson */
@@ -655,6 +690,7 @@
     cv.classList.remove('hidden');
     cv.style.pointerEvents = 'auto';
     resetScene();
+    coverItem = null;
     segments = []; segNow = -1; paused = false; audioMap = {}; speechNow = -1; lastFail = '';
     deviceVoice = false;
     /* from the tap on, something is on screen: never a screen that did nothing */
@@ -665,6 +701,7 @@
     const err0 = document.getElementById('lesson-err');
     if (err0) err0.classList.add('hidden');
     setStatus('بحضر خطة الدرس…');
+    paintCover(question);
     try {
       const id = await ensureSession(question || 'درس');
       const res = await fetch('/whiteboard-sessions/' + id + '/lessons', {
@@ -759,6 +796,9 @@
         lastFail = 'الدرس وقف: ' + (ev.reason || 'سبب غير معروف');
         setStatus(lastFail, 'bad');
         break;
+      case 'NOTE':
+        setStatus(ev.text || '');
+        break;
       case 'VOICE_FAILED':
         /* never switch to another voice: say it and keep drawing */
         lastFail = 'الصوت مش متاح دلوقتي، الشرح ماشي من غير صوت.';
@@ -767,6 +807,7 @@
       case 'AUDIO_FAILED':
         break;
       case 'ITEM': {
+        dropCover();
         const it = { id: ev.item.id, bounds: ev.item.bounds, marks: ev.item.marks,
                      started: performance.now() };
         it.paint = function () { paintItem(it, performance.now()); };

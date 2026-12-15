@@ -302,6 +302,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 #lesson-bar button[disabled]{opacity:.45;cursor:default}
 @media (max-width:640px){
   #lesson-bar{top:56px;font-size:12px}
+  body.has-wa-banner #lesson-bar{top:calc(var(--wa-h,64px) + 56px)}
 }
 
 /* ---------- curriculum sheet: system → track → subject → unit → lesson ---------- */
@@ -396,3 +397,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 }
 #wa-banner.hidden{display:none}
 body.has-wa-banner #topbar{top:calc(var(--wa-h,64px) + 8px)}
+/* the notice is mine and it stays; the lesson bar and the help card move below it
+   instead of hiding under it */
+body.has-wa-banner #lesson-bar{top:calc(var(--wa-h,64px) + 64px)}
+body.has-wa-banner #helpcard{top:calc(var(--wa-h,64px) + 66px)}

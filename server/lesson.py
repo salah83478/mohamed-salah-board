@@ -6,7 +6,7 @@ Scene model (matches the reference client):
           runs?:[{text, at:[x,y], width, size, font}], rules?:[{from,to,width}],
           characters?, direction?, hasHalo?}
 """
-import json, os, re, time, traceback, urllib.error, urllib.request
+import hashlib, json, os, re, time, traceback, urllib.error, urllib.request
 
 # World units are scaled so one box is 594 wide: the reference camera class
 # assumes a 600-wide frame and zooms by viewport_width/(600+36), so a 594-wide box
@@ -33,8 +33,13 @@ TEXT_MODELS = [m.strip() for m in os.environ.get(
 ).split(",") if m.strip()]
 POLLINATIONS = os.environ.get("POLLINATIONS", "1") != "0"
 POLL_BASE = os.environ.get("POLLINATIONS_BASE", "https://text.pollinations.ai").rstrip("/")
+# the aliases rotate and a retired one answers 400 "Invalid model or alias", so a
+# short list is tried in order rather than one hard-coded name
+POLL_MODELS = [m.strip() for m in os.environ.get(
+    "POLLINATIONS_MODEL", "gemini,openai-fast,mistral").split(",") if m.strip()] or ["gemini"]
 OFFLINE = os.environ.get("OFFLINE_OUTLINE", "") == "1"
 LAST_BACKEND = None      # who actually answered the last plan, for START/DONE
+LAST_WHY = ""            # why every backend failed, so the board can say it
 
 
 class PlannerError(RuntimeError):
@@ -218,15 +223,15 @@ def _ask_gemini_pool(question, system=None, max_tokens=None, timeout=90):
     raise PlannerError("rate_limited", "خلص الحد اليومي للنص على كل المفاتيح (%s)" % (last,))
 
 
-def _ask_pollinations(question, system=None, max_tokens=1400, timeout=45):
+def _ask_pollinations(question, system=None, max_tokens=1400, timeout=45, attempts=3):
     """No-key free endpoint (community, no SLA). Keeps the tutor usable with zero setup."""
     body = {
-        "model": "openai", "temperature": 0.5, "max_tokens": max_tokens,
+        "model": POLL_MODELS[0], "temperature": 0.5, "max_tokens": max_tokens,
         "messages": [{"role": "system", "content": system or SYSTEM},
                      {"role": "user", "content": "الموضوع: " + question}],
     }
     last = None
-    for attempt in range(3):
+    for attempt in range(max(1, attempts)):
         try:
             out = _http_json(POLL_BASE + "/openai", body,
                              {"Referer": "https://mohamed-salah-board.onrender.com/"},
@@ -235,16 +240,26 @@ def _ask_pollinations(question, system=None, max_tokens=1400, timeout=45):
             break
         except urllib.error.HTTPError as e:
             detail = e.read()[:160].decode("utf-8", "replace")
-            last = PlannerError("rate_limited" if e.code == 429 else "model_error",
+            last = PlannerError("rate_limited" if e.code in (402, 429) else "model_error",
                                 "الموديل المجاني مشغول (%s). جرّب تاني بعد شوية أو استخدم الدرس التجريبي." % e.code)
+            if e.code == 400 and b"Invalid model" in detail.encode("utf-8", "replace"):
+                # a retired alias: move to the next name in the list and try again
+                if len(POLL_MODELS) > 1:
+                    POLL_MODELS.append(POLL_MODELS.pop(0))
+                    body["model"] = POLL_MODELS[0]
+                    continue
             if e.code == 400 and max_tokens > 4000:
                 max_tokens = 4000       # the free model refuses a big token cap
                 continue
+            if e.code == 402:
+                # one reply per 45s per network, shared by everyone on the host: fail
+                # fast so the chain moves on instead of making the student wait
+                raise last
             if e.code not in (429, 503, 502, 500):
                 raise last
         except (urllib.error.URLError, TimeoutError) as e:
             last = PlannerError("model_unreachable", "مش قادر أوصل للموديل: %s" % e)
-        if attempt < 2:
+        if attempt < max(1, attempts) - 1:
             import time as _t
             _t.sleep(2 + attempt * 2)
     if last:
@@ -352,6 +367,125 @@ def offline_lesson(lesson_title):
 
 
 
+
+# ---------------------------------------------------------------------------
+# The warm plan cache: a lesson that was planned once is painted from disk next
+# time, with no model call at all. A free Render instance restarts often and its
+# disk is wiped, so the plans for the lessons a student is most likely to open
+# are shipped in the image under server/seed/plans and indexed at boot. That is
+# what makes a tap paint in under a second instead of waiting on a model.
+# ---------------------------------------------------------------------------
+SEED_PLANS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "seed", "plans")
+RUNTIME_PLANS = os.path.join(os.environ.get("TTS_CACHE",
+                             os.path.join(os.path.dirname(os.path.abspath(__file__)), "cache")), "plans")
+_seed_index = None
+_memo = {}
+
+
+def _norm_tag(tag):
+    return re.sub(r"\s+", " ", str(tag or "")).strip().lower()
+
+
+def _plan_key(tag):
+    return hashlib.sha1(_norm_tag(tag).encode("utf-8")).hexdigest()[:20]
+
+
+def _seed_index_load():
+    """Read every shipped plan once and index it by its tag, its aliases, and the
+    lesson title alone (so the same lesson under another track still hits)."""
+    global _seed_index
+    if _seed_index is not None:
+        return _seed_index
+    idx = {}
+    try:
+        names = sorted(os.listdir(SEED_PLANS))
+    except OSError:
+        names = []
+    for name in names:
+        if not name.endswith(".json"):
+            continue
+        try:
+            with open(os.path.join(SEED_PLANS, name), encoding="utf-8") as f:
+                d = json.load(f)
+        except (OSError, ValueError):
+            continue
+        segs = d.get("segments") or []
+        if not segs:
+            continue
+        keys = [d.get("tag") or ""] + list(d.get("aliases") or [])
+        for k in keys:
+            k = _norm_tag(k)
+            if not k:
+                continue
+            idx[k] = segs
+            if "|" in k:
+                idx[k.split("|")[-1]] = segs        # title-only key
+    print("warm plans: %d keys from %s" % (len(idx), SEED_PLANS), flush=True)
+    _seed_index = idx
+    return idx
+
+
+def plan_cache_get(tag):
+    t = _norm_tag(tag)
+    if not t:
+        return None
+    if t in _memo:
+        return _memo[t]
+    try:
+        with open(os.path.join(RUNTIME_PLANS, _plan_key(t) + ".json"), encoding="utf-8") as f:
+            d = json.load(f)
+        segs = d.get("segments") or []
+        if segs:
+            _memo[t] = segs
+            return segs
+    except (OSError, ValueError):
+        pass
+    idx = _seed_index_load()
+    for k in (t, t.split("|")[-1]):
+        if k in idx:
+            _memo[t] = idx[k]
+            return idx[k]
+    return None
+
+
+def plan_cache_set(tag, segments):
+    t = _norm_tag(tag)
+    if not t or not segments:
+        return
+    _memo[t] = segments
+    try:
+        os.makedirs(RUNTIME_PLANS, exist_ok=True)
+        tmp = os.path.join(RUNTIME_PLANS, _plan_key(t) + ".tmp")
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump({"tag": tag, "segments": segments, "at": time.time()}, f, ensure_ascii=False)
+        os.replace(tmp, os.path.join(RUNTIME_PLANS, _plan_key(t) + ".json"))
+    except (OSError, ValueError, TypeError):
+        pass
+
+
+# a light pass over the words a model most often gets wrong, so a typo never
+# reaches the board in front of the student
+AR_FIX = {
+    "العطيات": "المعطيات", "المعطياث": "المعطيات", "الطييات": "المعطيات",
+    "المسئلة": "المسألة", "مسئلة": "مسألة",
+    "السرعه": "السرعة", "الزاويه": "الزاوية", "الطاقه": "الطاقة",
+    "القوه": "القوة", "الحركه": "الحركة", "الكتله": "الكتلة",
+    "المقاومه": "المقاومة", "الجهدد": "الجهد", "التيارر": "التيار",
+    "الكهربيه": "الكهربية", "المغناطيسيه": "المغناطيسية",
+    "الخليه": "الخلية", "النواه": "النواة", "السيتوبلازمم": "السيتوبلازم",
+    "الالكترون": "الإلكترون", "الالكترونات": "الإلكترونات",
+    "المعادله": "المعادلة", "الناتجج": "الناتج", "المطلوبب": "المطلوب",
+}
+
+
+def _fix_arabic(text):
+    t = str(text or "")
+    for bad, good in AR_FIX.items():
+        if bad in t:
+            t = t.replace(bad, good)
+    return t
+
+
 def _race_plan(prompt, lesson, timeout_gemini=110, timeout_poll=45):
     """Two free backends raced: the first usable plan wins.
 
@@ -407,17 +541,20 @@ def _race_plan(prompt, lesson, timeout_gemini=110, timeout_poll=45):
 
 
 
-def _first_plan(lesson):
-    """Race the two free backends and take the first usable lesson.
+def _first_plan(lesson, on_slow=None, compact=False):
+    """Race the free backends; the first usable lesson wins.
 
-    pollinations answers in about fifteen seconds with a compact but real lesson;
-    the Gemini pool gives the deeper one but its first token can take a minute. A
-    student should not stare at a blank board while the slower one thinks, so both
-    are asked at once and whichever comes back first with usable segments wins.
+    pollinations is fast when it answers but it is one reply per 45 seconds per
+    network, shared by every tenant on the host, so it usually fails in under a
+    second. The Gemini pool is reliable but its first token can take a minute, so
+    the compact lesson is asked for first: a whole lesson in a few thousand tokens
+    instead of a minute of writing.
     """
     import threading
+    global LAST_WHY
     box = {}
     lock = threading.Lock()
+    why = []
 
     def take(name, fn):
         t0 = time.time()
@@ -425,18 +562,24 @@ def _first_plan(lesson):
             raw = fn()
         except Exception as e:                    # noqa: BLE001 - the other one may answer
             print("plan %s failed in %.1fs: %r" % (name, time.time() - t0, e), flush=True)
+            with lock:
+                why.append("%s: %s" % (name, str(e)[:70]))
             return
         if not raw:
-            print("plan %s returned nothing in %.1fs" % (name, time.time() - t0), flush=True)
+            with lock:
+                why.append("%s: رد فاضي" % name)
             return
         try:
             data = _parse_json(raw)
         except PlannerError as e:
             print("plan %s unparseable in %.1fs: %s" % (name, time.time() - t0, e), flush=True)
+            with lock:
+                why.append("%s: %s" % (name, e.message))
             return
         segs = data.get("segments") if isinstance(data, dict) else data
         if not segs:
-            print("plan %s gave no segments in %.1fs" % (name, time.time() - t0), flush=True)
+            with lock:
+                why.append("%s: مفيش اجزاء" % name)
             return
         print("plan %s answered in %.1fs with %d segments" % (name, time.time() - t0, len(segs)),
               flush=True)
@@ -444,52 +587,63 @@ def _first_plan(lesson):
             if "pick" not in box:
                 box["pick"] = (data, name)
 
+    sys_deep = WHOLE_SYSTEM.format(lesson=lesson)
+    sys_comp = WHOLE_SYSTEM_COMPACT.format(lesson=lesson)
     racers = []
     if POLLINATIONS:
         racers.append(("pollinations", lambda: _ask_pollinations(
-            lesson, WHOLE_SYSTEM_COMPACT.format(lesson=lesson), max_tokens=8000, timeout=40)))
+            lesson, sys_comp, max_tokens=4000, timeout=9, attempts=1)))
     try:
         import tts as _tts
         if _tts.KEY_POOL:
-            racers.append(("gemini-pool", lambda: _ask_gemini_pool(
-                lesson, WHOLE_SYSTEM.format(lesson=lesson), max_tokens=8192, timeout=110)))
+            if compact:
+                racers.append(("gemini-pool", lambda: _ask_gemini_pool(
+                    lesson, sys_comp, max_tokens=2600, timeout=35)))
+            else:
+                racers.append(("gemini-pool", lambda: _ask_gemini_pool(
+                    lesson, sys_deep, max_tokens=8192, timeout=90)))
     except Exception:
         pass
 
     started = time.time()
     for name, fn in racers:
         threading.Thread(target=take, args=(name, fn), daemon=True).start()
-    while time.time() - started < 115:
+    budget = 40 if compact else 48
+    told = False
+    while time.time() - started < budget:
         with lock:
             if "pick" in box:
                 return box["pick"]
+            # every racer already failed: there is nothing left to wait for, so the
+            # student gets the reason now instead of after the full budget
+            if racers and len(why) >= len(racers):
+                break
+        if on_slow and not told and time.time() - started > 6:
+            told = True
+            try:
+                on_slow()
+            except Exception:
+                pass
         time.sleep(0.2)
 
     # nothing came back in time: the keyed Groq path, then the honest skeleton
     if GROQ_KEY:
         try:
-            raw = _ask_groq(lesson, WHOLE_SYSTEM_COMPACT.format(lesson=lesson))
+            raw = _ask_groq(lesson, sys_comp)
             data = _parse_json(raw) if raw else None
             if data and (data.get("segments") or isinstance(data, list)):
                 return data, "groq"
         except Exception as e:                    # noqa: BLE001
             print("plan groq failed: %r" % (e,), flush=True)
+            with lock:
+                why.append("groq: %s" % str(e)[:70])
+    with lock:
+        LAST_WHY = " | ".join(why[-3:])[:200]
     return None, None
 
 
-def plan_whole_lesson(lesson_title, subject="", track=""):
-    """One model call for the whole lesson: segments, beats, boxes, all of it.
-
-    One call instead of 1+N keeps a lesson inside the free quota and removes the
-    mid-lesson failure surface, since there is no second call to fail.
-    """
-    global LAST_BACKEND
-    lesson = lesson_title if not subject else "%s — %s" % (lesson_title, subject)
-    data, who = _first_plan(lesson)
-    if data is None:
-        LAST_BACKEND = "offline"
-        return offline_lesson(lesson_title), "offline"
-    LAST_BACKEND = who
+def _normalise_segments(data):
+    """A model's segments, cleaned to what the board can draw."""
     segs = []
     raw_segs = data.get("segments") if isinstance(data, dict) else data
     for seg in (raw_segs or [])[:6]:
@@ -513,10 +667,29 @@ def plan_whole_lesson(lesson_title, subject="", track=""):
             beats.append(bt)
         if beats:
             segs.append({"title": str(seg.get("title") or "جزء")[:40], "beats": beats})
-    if not segs:
-        return offline_lesson(lesson_title), "offline"
-    return segs, None
+    return segs
 
+
+def plan_whole_lesson(lesson_title, subject="", track="", on_slow=None, compact=False):
+    """One model call for the whole lesson: segments, beats, boxes, all of it.
+
+    One call instead of 1+N keeps a lesson inside the free quota and removes the
+    mid-lesson failure surface, since there is no second call to fail.
+    """
+    global LAST_BACKEND
+    lesson = lesson_title if not subject else "%s — %s" % (lesson_title, subject)
+    data, who = _first_plan(lesson, on_slow=on_slow, compact=compact)
+    if data is None:
+        LAST_BACKEND = "offline"
+        why = "الموديل مش راضي يرد دلوقتي"
+        if LAST_WHY:
+            why += " (" + LAST_WHY + ")"
+        return offline_lesson(lesson_title), why
+    LAST_BACKEND = who
+    segs = _normalise_segments(data)
+    if not segs:
+        return offline_lesson(lesson_title), "الموديل رجع خطة فاضية"
+    return segs, ""
 
 PLAN_SYSTEM = (
     "انت مدرس مصري بتحضر شرح كامل لدرس على سبورة بيضا. بترد بـ JSON صحيح واحد بس، من غير أي كلام حواليه.\n"
@@ -797,7 +970,7 @@ def build_scene(beats, y_start=110):
     for bi, beat in enumerate(beats):
         new_boxes = []
         for bx in beat.get("boxes", []):
-            text = str(bx.get("text") or "").strip()
+            text = _fix_arabic(str(bx.get("text") or "").strip())
             if not text:
                 continue
             # one width for every box: a phone sees one column, and equal boxes keep
