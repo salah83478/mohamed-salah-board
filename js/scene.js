@@ -367,8 +367,15 @@
     /* the whole-lesson bar floats under the top bar: the board starts below it,
        so nothing is painted under the bar either */
     const bar = document.getElementById('lesson-bar');
-    const barH = bar && !bar.classList.contains('hidden') ? (phone ? 104 : 88) : 0;
-    return { top: (phone ? 72 : 84) + barH, bottom: cv.clientHeight - (phone ? 190 : 150) };
+    /* the band is measured off the bar itself, not guessed: the lesson bar carries
+       two buttons and is taller than the top bar, and a box behind it is unreadable */
+    let barH = 0;
+    if (bar && !bar.classList.contains('hidden')) {
+      const r = bar.getBoundingClientRect();
+      barH = Math.max(0, Math.round(r.bottom));
+    }
+    const base = phone ? 72 : 84;
+    return { top: Math.max(base, barH + 10), bottom: cv.clientHeight - (phone ? 190 : 150) };
   }
 
   /* ---------------- voice ---------------- */
