@@ -147,13 +147,15 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 }
 #sceneCanvas.hidden{display:none}
 #caption{
-  position:fixed;left:50%;bottom:96px;transform:translateX(-50%);
+  position:fixed;left:50%;bottom:112px;transform:translateX(-50%);
   /* the bubble clears the toolbar and the zoom pill, and wraps narrower
-     instead of growing into them */
-  max-width:min(620px,74vw);z-index:45;
+     instead of growing into them. Three lines at most: it reads the sentence that is
+     being spoken, and it must never grow into the box the pen is writing */
+  max-width:min(520px,78vw);z-index:45;
   background:rgba(25,29,43,.93);color:#fff;
-  padding:10px 16px;border-radius:14px;
-  font-size:15px;line-height:1.55;
+  padding:8px 14px;border-radius:14px;
+  font-size:13.5px;line-height:1.5;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
   box-shadow:0 10px 26px rgba(16,24,40,.24);
 }
 #lesson{
@@ -180,7 +182,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .lesson-status.ok{color:#2f9e44}
 @media (max-width:620px){
   #lesson{right:8px;left:8px;width:auto;top:auto;bottom:132px}
-  #caption{bottom:122px;font-size:14px;max-width:82vw}
+  #caption{bottom:124px;font-size:13px;max-width:84vw;-webkit-line-clamp:3}
 }
 
 /* ---------- toolbar ---------- */

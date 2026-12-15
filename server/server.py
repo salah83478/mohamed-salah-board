@@ -321,42 +321,54 @@ class Handler(BaseHTTPRequestHandler):
         threading.Thread(target=decide_voice, daemon=True).start()
 
         # one TTS call for the whole lesson: one request, one continuous track
-        voice_box = {"url": None, "secs": 0.0, "shares": {}}
+        voice_box = {"url": None, "secs": 0.0, "shares": {}, "announced": False,
+                     "done": threading.Event()}
 
         def voice_lesson(all_says):
-            if cached:
-                for si, bi, share in cached["shares"]:
-                    voice_box["shares"][(int(si), int(bi))] = share
-                voice_box["url"] = cached["url"]
-                voice_box["secs"] = cached["secs"]
-                emit({"event": "AUDIO", "audioUrl": cached["url"],
-                      "duration": round(float(cached["secs"]), 2), "whole": True})
-                return
-            engine_ready.wait(timeout=30)
-            engine = engine_box["engine"] or "none"
-            flat, index = [], []
-            for si, says in enumerate(all_says):
-                for bi, t in enumerate(says):
-                    flat.append(t)
-                    index.append((si, bi))
-            if engine == "none":
-                emit({"event": "VOICE_FAILED", "reason": "no_engine"})
-                return
-            try:
-                url, secs, shares = tts.synth_lesson(flat, engine, tag=tag)
-            except Exception as e:                    # noqa: BLE001 - reported on the board
-                self.log_message("lesson voice failed: %s", e)
-                emit({"event": "VOICE_FAILED", "reason": str(e)[:200]})
-                return
-            for (si, bi), share in zip(index, shares):
-                voice_box["shares"][(si, bi)] = share
-            voice_box["url"] = url
-            voice_box["secs"] = secs
-            tts.lesson_cache_set(tag, segments, url, secs,
-                                 [(si, bi, voice_box["shares"][(si, bi)]) for (si, bi) in index])
-            emit({"event": "AUDIO", "audioUrl": url, "duration": round(secs, 2), "whole": True})
+          try:
+              if cached:
+                  for si, bi, share in cached["shares"]:
+                      voice_box["shares"][(int(si), int(bi))] = share
+                  voice_box["url"] = cached["url"]
+                  voice_box["secs"] = cached["secs"]
+                  emit({"event": "AUDIO", "audioUrl": cached["url"],
+                        "duration": round(float(cached["secs"]), 2), "whole": True})
+                  voice_box["announced"] = True
+                  return
+              engine_ready.wait(timeout=30)
+              engine = engine_box["engine"] or "none"
+              flat, index = [], []
+              for si, says in enumerate(all_says):
+                  for bi, t in enumerate(says):
+                      flat.append(t)
+                      index.append((si, bi))
+              if engine == "none":
+                  emit({"event": "VOICE_FAILED", "reason": "no_engine"})
+                  return
+              try:
+                  url, secs, shares = tts.synth_lesson(flat, engine, tag=tag)
+              except Exception as e:                    # noqa: BLE001 - reported on the board
+                  self.log_message("lesson voice failed: %s", e)
+                  emit({"event": "VOICE_FAILED", "reason": str(e)[:200]})
+                  return
+              for (si, bi), share in zip(index, shares):
+                  voice_box["shares"][(si, bi)] = share
+              voice_box["url"] = url
+              voice_box["secs"] = secs
+              tts.lesson_cache_set(tag, segments, url, secs,
+                                   [(si, bi, voice_box["shares"][(si, bi)]) for (si, bi) in index])
+              emit({"event": "AUDIO", "audioUrl": url, "duration": round(secs, 2), "whole": True})
+              voice_box["announced"] = True
+          except Exception as e:
+            self.log_message("voice thread died: %s", e)
 
-        threading.Thread(target=voice_lesson,
+        def voice_runner(all_says):
+            try:
+                voice_lesson(all_says)
+            finally:
+                voice_box["done"].set()      # the stream may outlive the voice, never the reverse
+
+        threading.Thread(target=voice_runner,
                          args=([[(bt.get("say") or "").strip() for bt in seg["beats"]]
                                 for seg in segments],), daemon=True).start()
 
@@ -402,8 +414,17 @@ class Handler(BaseHTTPRequestHandler):
                     time.sleep(min(rest, 8.0 if share else 1.8))
             emit({"event": "SEGMENT_END", "i": i + 1, "n": len(segments)})
 
+        # a lesson is silent if the track is still being made when the stream closes, so
+        # the stream waits for the voice before it says DONE
+        if not voice_box["done"].is_set():
+            voice_box["done"].wait(70)
+        if voice_box["url"] and not voice_box["announced"]:
+            emit({"event": "AUDIO", "audioUrl": voice_box["url"],
+                  "duration": round(float(voice_box["secs"]), 2), "whole": True})
+            voice_box["announced"] = True
         emit({"event": "DONE", "segments": len(segments),
               "seconds": round(time.time() - started, 2),
+              "audio": bool(voice_box["url"]),
               "backend": "offline" if offline_why else be})
         store.add_turn(sid, question, lines)
 
