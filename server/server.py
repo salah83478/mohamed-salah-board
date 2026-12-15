@@ -390,15 +390,25 @@ class Handler(BaseHTTPRequestHandler):
         for i, seg in enumerate(segments):
             emit({"event": "SEGMENT_START", "i": i + 1, "n": len(segments), "title": seg["title"]})
             beats = seg["beats"]
-            items, y = lesson.build_scene(beats, y)
-
-            says = [(bt.get("say") or "").strip() for bt in beats]
-
-            by_beat = {}
-            for it in items:
-                bi = int(it["id"][1:].split("_")[0])
-                it["id"] = "s%d_%s" % (i + 1, it["id"])   # ids must not collide across segments
-                by_beat.setdefault(bi, []).append(it)
+            if any(bt.get("items") is not None for bt in beats):
+                # AcadAI's steps: the marks were compiled from their blocks, so the
+                # beat already knows what it draws and nothing is laid out twice
+                by_beat = {}
+                for bi, bt in enumerate(beats):
+                    mine = []
+                    for it in (bt.get("items") or []):
+                        it["id"] = "s%d_%s" % (i + 1, it["id"])
+                        mine.append(it)
+                        y = max(y, it["bounds"][1] + it["bounds"][3] + 84)
+                    by_beat[bi] = mine
+                items = []
+            else:
+                items, y = lesson.build_scene(beats, y)
+                by_beat = {}
+                for it in items:
+                    bi = int(it["id"][1:].split("_")[0])
+                    it["id"] = "s%d_%s" % (i + 1, it["id"])   # ids must not collide across segments
+                    by_beat.setdefault(bi, []).append(it)
             for bi, beat in enumerate(beats):
                 beat_t0 = time.time()
                 say = (beat.get("say") or "").strip()

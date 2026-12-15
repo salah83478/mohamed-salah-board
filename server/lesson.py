@@ -329,6 +329,32 @@ WHOLE_SYSTEM = (
 
 
 
+ACAD_SYSTEM = (
+    "انت مدرس مصري شاطر بتحضر درس على سبورة بيضا، والدرس ده الطالب هيتعلم منه فعلاً.\n"
+    "بترد بـ JSON صحيح واحد بس، من غير أي كلام حواليه، بالشكل ده بالظبط:\n"
+    '{"title":"عنوان الدرس","language":"ar","steps":[{"say":"جملة واحدة تتقال بصوت عالي بالمصري",'
+    '"draw":[{"type":"heading","text":"..."},{"type":"bullets","items":["...","..."]}]}]}\n'
+    "الدرس: {lesson}\n"
+    "من 5 لـ 7 steps. كل step فيه (say) من جملتين لاربع جمل كاملة بالمصري، و(draw) من 1 لـ 3 blocks. "
+    "استخدم انواع الـ blocks دي زي ما هي: title, heading, bullets, flow, table, doodles, note, "
+    "correction, equation, keybox, divider, graph, chart, venn, cycle, timeline, tree, mindmap, atom, code, work. "
+    "الـ flow بياخد nodes و direction (h أو v). الـ table بياخد header و rows. الـ bullets بياخد items. "
+    "الـ correction بياخد wrong و right. الـ equation بياخد text فيه المعادلة نفسها. "
+    "لو الدرس فيه معادلة اكتبها equation، ولو فيه رسمة أو علاقة استخدم flow أو cycle أو venn أو timeline "
+    "أو tree أو graph، ولو فيه أرقام جدولها table. ممنوع تسيب الدرس كله كلام في صناديق.\n"
+    "الترتيب: خطوة 1 عنوان + خريطة الدرس، وبعدها كل فكرة في خطوة، ومثال محلول خطوة خطوة (كل خطوة في block)، "
+    "وخطوة أخيرة فيها الغلطة الشائعة (correction) وخلاصة (keybox). اتكلم مصري بسيط."
+)
+
+ACAD_SYSTEM_COMPACT = (
+    "انت مدرس مصري بتحضر درس على سبورة بيضا في طلب واحد قصير. بترد بـ JSON صحيح واحد بس.\n"
+    'الشكل: {"title":"...","language":"ar","steps":[{"say":"كلام بصوت عالي بالمصري","draw":[{"type":"heading","text":"..."}]}]}\n'
+    "الدرس: {lesson}\n"
+    "بالظبط 5 steps، كل step جملتين و2 blocks. استخدم heading و bullets و keybox و equation أو flow "
+    "حسب الدرس. الجزء الأخير فيه correction و keybox. ممنوع أي كلام حوالين الـ JSON."
+)
+
+
 WHOLE_SYSTEM_COMPACT = (
     "انت مدرس مصري بتحضر شرح درس على سبورة بيضا في طلب واحد قصير. بترد بـ JSON صحيح واحد بس.\n"
     "الدرس: {lesson}\n"
@@ -410,6 +436,12 @@ def _seed_index_load():
         except (OSError, ValueError):
             continue
         segs = d.get("segments") or []
+        if not segs and d.get("steps"):
+            try:
+                segs = _segments_from_steps(d)      # a seed written in AcadAI's format
+            except Exception as e:                  # noqa: BLE001
+                print("seed %s did not compile: %r" % (name, e), flush=True)
+                segs = []
         if not segs:
             continue
         keys = [d.get("tag") or ""] + list(d.get("aliases") or [])
@@ -435,6 +467,8 @@ def plan_cache_get(tag):
         with open(os.path.join(RUNTIME_PLANS, _plan_key(t) + ".json"), encoding="utf-8") as f:
             d = json.load(f)
         segs = d.get("segments") or []
+        if not segs and d.get("steps"):
+            segs = _segments_from_steps(d)
         if segs:
             _memo[t] = segs
             return segs
@@ -541,6 +575,42 @@ def _race_plan(prompt, lesson, timeout_gemini=110, timeout_poll=45):
 
 
 
+def _segments_from_steps(data, lesson_title=""):
+    """AcadAI's {title, language, steps[]} -> our segments, drawn by blocks.py.
+
+    Four steps to a segment keeps the part indicator honest without touching the
+    marks: the page is laid out once for the whole lesson, so nothing is redrawn.
+    """
+    import blocks as _blocks
+    beats, _end = _blocks.compile_lesson(data, 110)
+    if not beats:
+        return offline_lesson(lesson_title)
+    title = str(data.get("title") or lesson_title or "الدرس")[:60]
+    out, chunk = [], []
+    for bt in beats:
+        chunk.append(bt)
+        if len(chunk) >= 4:
+            out.append(chunk)
+            chunk = []
+    if chunk:
+        out.append(chunk)
+    segs = []
+    for i, group in enumerate(out):
+        head = ""
+        for bt in group:
+            for it in bt.get("items") or []:
+                for m in it.get("marks") or []:
+                    if m.get("kind") == "TEXT" and m.get("runs"):
+                        head = m["runs"][0].get("text", "").split("\n")[0][:40]
+                        break
+                if head:
+                    break
+            if head:
+                break
+        segs.append({"title": head or ("الجزء %d" % (i + 1) if i else title), "beats": group})
+    return segs
+
+
 def _first_plan(lesson, on_slow=None, compact=False):
     """Race the free backends; the first usable lesson wins.
 
@@ -587,8 +657,8 @@ def _first_plan(lesson, on_slow=None, compact=False):
             if "pick" not in box:
                 box["pick"] = (data, name)
 
-    sys_deep = WHOLE_SYSTEM.format(lesson=lesson)
-    sys_comp = WHOLE_SYSTEM_COMPACT.format(lesson=lesson)
+    sys_deep = ACAD_SYSTEM.format(lesson=lesson)
+    sys_comp = ACAD_SYSTEM_COMPACT.format(lesson=lesson)
     racers = []
     if POLLINATIONS:
         racers.append(("pollinations", lambda: _ask_pollinations(
@@ -686,6 +756,8 @@ def plan_whole_lesson(lesson_title, subject="", track="", on_slow=None, compact=
             why += " (" + LAST_WHY + ")"
         return offline_lesson(lesson_title), why
     LAST_BACKEND = who
+    if isinstance(data, dict) and data.get("steps"):
+        return _segments_from_steps(data, lesson_title), ""
     segs = _normalise_segments(data)
     if not segs:
         return offline_lesson(lesson_title), "الموديل رجع خطة فاضية"
