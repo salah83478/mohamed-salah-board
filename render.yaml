@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: mohamed-salah-board
+    runtime: docker
+    dockerfilePath: ./server/Dockerfile
+    dockerContext: .
+    plan: free
+    region: frankfurt
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: TTS_VOICE
+        value: ar-EG-ShakirNeural
+      - key: GEMINI_API_KEY
+        sync: false

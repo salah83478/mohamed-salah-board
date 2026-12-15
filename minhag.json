@@ -1,0 +1,2740 @@
+{
+ "school_year": "2026-2027",
+ "grade": "الصف الثالث الثانوي / 3rd secondary",
+ "extracted_at": "2026-12-14",
+ "extraction_note_ar": "البيانات مستخرجة من كتب الوزارة المنشورة على المكتبة الإلكترونية لوزارة التربية والتعليم (studentbooks.moe.gov.eg، عنوان الصفحة: المكتبة الالكترونية 2026-2027، قسم الثانوي العام، الصف الثالث الثانوي، الفصل الدراسي الأول، كتاب الطالب). الوحدات والدروس مأخوذة من صفحة المحتويات/الفهرس داخل كل كتاب. كل مادة تحمل رابط الكتاب الذي فُتح فعليًا. المواد التي لم يُقرأ فهرسها تحمل status=unconfirmed مع سبب الفشل.",
+ "library_url": "https://studentbooks.moe.gov.eg/books/Books-sec/",
+ "library_data_url": "https://studentbooks.moe.gov.eg/books/Books-sec/books.json",
+ "official_subject_decision_url": "https://moe.gov.eg/ar/what-s-on/news/17-9-25-1/",
+ "systems": [
+  {
+   "system": "thanawiya-amma",
+   "name_ar": "الثانوية العامة",
+   "name_en": "Thanaweya Amma (general secondary certificate)",
+   "structure_note_ar": "القرار الوزاري 234 لسنة 2025 حدد مواد الصف الثالث الثانوي العام: الشعبة العلمية (علوم): عربي + لغة أجنبية أولى + أحياء + كيمياء + فيزياء. الشعبة العلمية (رياضيات): عربي + لغة أجنبية أولى + رياضيات + كيمياء + فيزياء. الشعبة الأدبية: عربي + لغة أجنبية أولى + تاريخ + جغرافيا + إحصاء. ولكل الشعب مواد نجاح ورسوب لا تضاف للمجموع: التربية الدينية، اللغة الأجنبية الثانية، التربية الرياضية، التربية الوطنية.",
+   "tracks": [
+    {
+     "track": "3elmi-3oloom",
+     "name_ar": "الشعبة العلمية - علوم",
+     "name_en": "Scientific - Biology (3elmi 3oloom)",
+     "subjects": [
+      {
+       "subject": {
+        "name_ar": "اللغة العربية",
+        "name_en": "Arabic language"
+       },
+       "book": {
+        "title_ar": "اللغة العربية - كتاب الطالب",
+        "title_en": "Arabic Language - Student Book",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Arabic_language_Sec3.pdf",
+        "school_year": "2026-2027"
+       },
+       "status": "confirmed",
+       "units": [
+        {
+         "name": "القراءة العربية",
+         "lessons": [
+          "إرادة التغيير",
+          "أبو الريحان البيروني",
+          "القدس مدينة عربية إسلامية",
+          "العلم في الإسلام",
+          "قيم إنسانية"
+         ]
+        },
+        {
+         "name": "الأدب والنصوص: الشعر ومدارسه",
+         "lessons": [
+          "مدرسة الإحياء والبعث وجيل التطوير",
+          "أحمد شوقي",
+          "غربة وحنين - لأحمد شوقي",
+          "المدارس الرومانتيكية في الشعر العربي",
+          "الاتجاه الوجداني",
+          "المساء - لخليل مطران",
+          "مدرسة الديوان",
+          "في رثاء مي - للعقاد",
+          "مدرسة أبولو",
+          "أهواك يا وطني - محمود حسن إسماعيل",
+          "مدرسة المهاجر",
+          "من أنت يا نفسي - ميخائيل نعيمة",
+          "الواقعية والشعر الجديد",
+          "المدرسة الجديدة",
+          "النسور - لمحمد إبراهيم أبو سنة"
+         ]
+        },
+        {
+         "name": "الأدب والنصوص: النثر وفنونه",
+         "lessons": [
+          "المقال",
+          "التكافل الاجتماعي في الإسلام - أحمد حسن الزيات",
+          "الرواية",
+          "القصة القصيرة",
+          "الكنيسة نورت - إبراهيم أصلان",
+          "المسرحية"
+         ]
+        },
+        {
+         "name": "البلاغة: مفاهيم نقدية",
+         "lessons": [
+          "التجربة الشعرية",
+          "الوحدة الفنية"
+         ]
+        },
+        {
+         "name": "التدريبات اللغوية",
+         "lessons": [
+          "الوحدة الأولى: النطق والإملاء",
+          "الوحدة الثانية: الأبنية",
+          "الوحدة الثالثة: النواسخ",
+          "الوحدة الرابعة: إعراب الاسم",
+          "الوحدة الخامسة: إعراب الفعل",
+          "الوحدة السادسة: الأدوات",
+          "الوحدة السابعة: الممنوع من الصرف",
+          "تدريبات عامة"
+         ]
+        }
+       ]
+      },
+      {
+       "subject": {
+        "name_ar": "اللغة العربية - القصة (الأيام لطه حسين)",
+        "name_en": "Arabic - set novel (Al-Ayyam by Taha Hussein)"
+       },
+       "book": {
+        "title_ar": "الايام - طه حسين",
+        "title_en": "Al-Ayyam - Taha Hussein",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Arabic_language_Story_Sec3.pdf",
+        "school_year": "2026-2027"
+       },
+       "status": "confirmed",
+       "units": [
+        {
+         "name": "مداخل ضرورية (تمهيد)",
+         "lessons": [
+          "فن السيرة الذاتية - رشدي طعيمة",
+          "خصائص أسلوبية في الأيام - طه حسين",
+          "الأسس التربوية في الأيام",
+          "كلمة المؤلف"
+         ]
+        },
+        {
+         "name": "الجزء الأول (ص14-55)",
+         "lessons": [
+          "خيالات الطفولة",
+          "ذاكرة صبى",
+          "أسرتى",
+          "مرارة الفشل",
+          "الشيخ الصغير",
+          "سعادة لا تدوم",
+          "الاستعداد للأزهر",
+          "العلم بين مكانتين",
+          "سهام القدر",
+          "بشرى صادقة",
+          "بين أب وابنته"
+         ]
+        },
+        {
+         "name": "الجزء الثاني (ص56-129)",
+         "lessons": [
+          "من البيت إلى الأزهر",
+          "حب الصبى للأزهر",
+          "وحدة الصبى فى غرفته",
+          "الحاج على وشباب الأزهر",
+          "الإمام محمد عبده والأزهر",
+          "انسحاب الصبى للأزهر",
+          "قسوة الوحدة",
+          "فرحة الصبى",
+          "تغير حياة الصبى",
+          "تمرد الصبى",
+          "إقبال الصبى على الأدب"
+         ]
+        }
+       ],
+       "source": "ocr-vision",
+       "index_pdf_page": "6-7",
+       "units_note_ar": "الفهرس على صفحتى PDF 6-7 (ص6-7 من الكتاب). الجزء الأول ص14-55، الجزء الثاني ص56-129، ثم أسئلة عامة."
+      },
+      {
+       "subject": {
+        "name_ar": "اللغة العربية - القواعد الأساسية للنحو والصرف",
+        "name_en": "Arabic - grammar and morphology"
+       },
+       "book": {
+        "title_ar": "القواعد الأساسية للنحو والصرف",
+        "title_en": "Basic Grammar and Morphology",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Arabic_language_NAHO_Sec3.pdf",
+        "school_year": "2026-2027"
+       },
+       "status": "confirmed",
+       "units": [
+        {
+         "name": "الوحدة الأولى: الكلمة وأقسامها (ص1)",
+         "lessons": [
+          "الكلام المفيد وأجزاؤه وأقسام الكلمة",
+          "علامات الاسم",
+          "علامات الفعل",
+          "علامات الحرف"
+         ]
+        },
+        {
+         "name": "الوحدة الثانية: الاسم وأقسامه (ص5)",
+         "lessons": [
+          "المذكر والمؤنث",
+          "المفرد والمثنى والجمع",
+          "النكرة والمعرفة",
+          "المقصور والمنقوص والممدود"
+         ]
+        },
+        {
+         "name": "الوحدة الثالثة: الفعل وأقسامه (ص25)",
+         "lessons": [
+          "أقسام الفعل من حيث الزمن",
+          "من حيث البنية: الصحيح والمعتل",
+          "من حيث التصرف",
+          "من حيث معموله",
+          "اسم الفعل"
+         ]
+        },
+        {
+         "name": "الوحدة الرابعة: المعرب والمبنى من الأسماء والأفعال (ص33)",
+         "lessons": [
+          "المعرب والمبنى من الأسماء",
+          "الأسماء الخمسة",
+          "الممنوع من الصرف",
+          "المعرب والمبنى من الأفعال (ص50)",
+          "جزم المضارع فى جواب الطلب (ص53)",
+          "المبنى من الأفعال وأحوال بنائها (ص54)",
+          "الأفعال الخمسة وإعرابها (ص56)"
+         ]
+        },
+        {
+         "name": "الوحدة الخامسة: المرفوعات (ص57)",
+         "lessons": [
+          "المبتدأ والخبر",
+          "كان وأخواتها",
+          "أفعال المقاربة والرجاء والشروع",
+          "إن وأخواتها",
+          "لا النافية للجنس",
+          "الفاعل",
+          "نائب الفاعل"
+         ]
+        },
+        {
+         "name": "الوحدة السادسة: المنصوبات (ص81)",
+         "lessons": [
+          "المفعول به",
+          "المفعول المطلق",
+          "المفعول لأجله",
+          "المفعول معه",
+          "ظرفا الزمان والمكان (ص84)",
+          "الحال وأنواعها (ص88)",
+          "الاستثناء وأنواعه (ص90)",
+          "المنادى (ص93)",
+          "التمييز (ص96)"
+         ]
+        },
+        {
+         "name": "الوحدة السابعة: المجرورات (ص103)",
+         "lessons": [
+          "المجرور بحرف الجر",
+          "المجرور بالإضافة (ص107)"
+         ]
+        },
+        {
+         "name": "الوحدة الثامنة: التوابع (ص109)",
+         "lessons": [
+          "النعت",
+          "العطف (ص112)",
+          "التوكيد (ص115)",
+          "البدل (ص118)"
+         ]
+        },
+        {
+         "name": "الوحدة التاسعة: الأساليب (ص119)",
+         "lessons": [
+          "الشرط",
+          "القسم (ص123)",
+          "المدح والذم (ص125)",
+          "التعجب (ص126)",
+          "الإغراء والتحذير (ص128)",
+          "الاختصاص (ص131)",
+          "الاستفهام (ص133)"
+         ]
+        },
+        {
+         "name": "الوحدة العاشرة: الجمل التى لها محل من الإعراب والتى ليس لها (ص135)",
+         "lessons": [
+          "أولا: الجمل التى لها محل من الإعراب",
+          "ثانيا: الجمل التى لا محل لها من الإعراب (ص140)"
+         ]
+        },
+        {
+         "name": "الوحدة الحادية عشرة: الميزان الصرفى والمشتقات (ص145)",
+         "lessons": [
+          "الميزان الصرفى",
+          "الكشف فى المعاجم (ص147)",
+          "إسناد الأفعال إلى الضمائر (ص149)",
+          "المصدر وصوغه (ص155)",
+          "المشتقات وعملها (ص161): اسم الفاعل",
+          "صيغ المبالغة",
+          "اسم المفعول",
+          "الصفة المشبهة",
+          "اسم التفضيل",
+          "اسما الزمان والمكان",
+          "اسم الآلة"
+         ]
+        },
+        {
+         "name": "الوحدة الثانية عشرة: همزتا الوصل والقطع (ص171)",
+         "lessons": [
+          "همزتا الوصل والقطع",
+          "علامات الترقيم (ص173)"
+         ]
+        }
+       ],
+       "source": "ocr-vision",
+       "index_pdf_page": "181-184",
+       "units_note_ar": "الفهرس فى آخر الكتاب (المحتويات / تابع المحتويات) على صفحات PDF 181-184 = ص178-184."
+      },
+      {
+       "subject": {
+        "name_ar": "اللغة الأجنبية الأولى (الإنجليزية)",
+        "name_en": "First foreign language (English)"
+       },
+       "book": {
+        "title_ar": "اللغة الانجليزية (New Hello)",
+        "title_en": "English - New Hello (Student Book, Term 1)",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/English_language_Sec3_tr1.pdf",
+        "school_year": "2026-2027"
+       },
+       "status": "confirmed",
+       "units": [
+        {
+         "name": "Unit 1 - Inside the World of Care",
+         "lessons": []
+        },
+        {
+         "name": "Unit 2 - The Power of Machines",
+         "lessons": []
+        },
+        {
+         "name": "Unit 3 - Protect Nature, Protect Future",
+         "lessons": []
+        },
+        {
+         "name": "Review 1",
+         "lessons": []
+        },
+        {
+         "name": "Unit 4 - Marine Life",
+         "lessons": []
+        },
+        {
+         "name": "Unit 5 - From Muscles to Mindset",
+         "lessons": []
+        },
+        {
+         "name": "Unit 6 - Let's Hang Out!",
+         "lessons": []
+        },
+        {
+         "name": "Review 2",
+         "lessons": []
+        }
+       ],
+       "units_note_ar": "فهرس الكتاب يعرض الوحدات والمراجعات فقط بدون تقسيم داخلي إلى دروس.",
+       "variants": [
+        {
+         "language": "French - Première langue (كتاب الطالب: Champion 3, CLE International)",
+         "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Premiere_langue_francaise_SB_Sec3.pdf",
+         "status": "confirmed",
+         "source": "ocr-vision",
+         "index_pdf_page": "130-131",
+         "units": [
+          {
+           "name": "Leçon 1 (ص4)",
+           "lessons": [
+            "Une nouvelle créatrice",
+            "Curriculum vitae"
+           ]
+          },
+          {
+           "name": "Leçon 2 (ص8)",
+           "lessons": [
+            "Apprendre une langue étrangère",
+            "Quel type d'étudiant(e) êtes-vous ?"
+           ]
+          },
+          {
+           "name": "Leçon 3 (ص12)",
+           "lessons": [
+            "Suppositions",
+            "Donner votre avis"
+           ]
+          },
+          {
+           "name": "Leçon 4 (ص16)",
+           "lessons": [
+            "Quelle époque !",
+            "Le gymnase de Nancy"
+           ]
+          },
+          {
+           "name": "Leçon 5 (ص20)",
+           "lessons": [
+            "La ligne des Cévennes",
+            "La protection d'un site naturel"
+           ]
+          },
+          {
+           "name": "Leçon 6 (ص24)",
+           "lessons": [
+            "La protection des animaux sauvages",
+            "Après la tempête"
+           ]
+          },
+          {
+           "name": "Bilan 1 (ص28)",
+           "lessons": []
+          },
+          {
+           "name": "Leçon 7 (ص30)",
+           "lessons": [
+            "Les grands événements",
+            "La découverte"
+           ]
+          },
+          {
+           "name": "Leçon 8 (ص34)",
+           "lessons": [
+            "Coup de cœur",
+            "Le jean"
+           ]
+          },
+          {
+           "name": "Leçon 9 (ص38)",
+           "lessons": [
+            "L'entreprise en difficulté",
+            "Ces innovations, aux conséquences imprévisibles"
+           ]
+          },
+          {
+           "name": "Leçon 10 (ص42)",
+           "lessons": [
+            "Accidents de la route",
+            "Journée sans achats"
+           ]
+          },
+          {
+           "name": "Leçon 11 (ص46)",
+           "lessons": [
+            "Dépenses des Français",
+            "Différents types de lettres"
+           ]
+          },
+          {
+           "name": "Leçon 12 (ص50)",
+           "lessons": [
+            "Opinions",
+            "Un objet témoin de votre époque"
+           ]
+          },
+          {
+           "name": "Bilan 2 (ص54)",
+           "lessons": []
+          },
+          {
+           "name": "Leçon 13 (ص56)",
+           "lessons": [
+            "Un chercheur",
+            "Une vie pour la science"
+           ]
+          },
+          {
+           "name": "Leçon 14 (ص60)",
+           "lessons": [
+            "Ecoles, écoles",
+            "La parole est aux parents"
+           ]
+          },
+          {
+           "name": "Leçon 15 (ص64)",
+           "lessons": [
+            "Projets",
+            "Pour une meilleure qualité de vie dans votre quartier"
+           ]
+          },
+          {
+           "name": "Leçon 16 (ص68)",
+           "lessons": [
+            "La terre se réchauffe",
+            "Effets du réchauffement de la planète"
+           ]
+          },
+          {
+           "name": "Leçon 17 (ص72)",
+           "lessons": [
+            "Deux femmes, deux générations",
+            "Paroles de parents et de jeunes"
+           ]
+          },
+          {
+           "name": "Leçon 18 (ص76)",
+           "lessons": [
+            "Un petit service",
+            "Les maladresses de Valentine"
+           ]
+          },
+          {
+           "name": "Bilan 3 (ص80)",
+           "lessons": []
+          }
+         ],
+         "units_note_ar": "جدول المحتويات (Tableau des contenus) فى آخر الكتاب، صفحتى PDF 130-131. 18 درسًا (leçons) و3 امتحانات مرحلية (Bilans)، كل درس بعملين (مستندان)."
+        },
+        {
+         "language": "French - Première langue (كراسة التدريبات: Champion 3 Cahier d'exercices)",
+         "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Premiere_langue_francaise_WB_Sec3.pdf",
+         "status": "confirmed",
+         "source": "ocr-vision",
+         "index_pdf_page": "4-6",
+         "units": [
+          {
+           "name": "تمارين موازية لدروس كتاب الطالب (Leçons 1-18)",
+           "lessons": [
+            "Une nouvelle créatrice",
+            "Apprendre une langue étrangère",
+            "Suppositions",
+            "Quelle époque !",
+            "La ligne des Cévennes",
+            "La protection des animaux sauvages",
+            "Les grands événements",
+            "Coup de cœur",
+            "L'entreprise en difficulté",
+            "Accidents de la route",
+            "Dépenses des Français",
+            "Opinions",
+            "Un chercheur",
+            "Ecoles, écoles",
+            "Projets",
+            "La terre se réchauffe",
+            "Deux femmes, deux générations",
+            "Un petit service"
+           ]
+          }
+         ],
+         "units_note_ar": "81 صفحة. كل درس يبدأ بصفحة تمارين تحمل نفس عنوان درس كتاب الطالب، وتشمل Production écrite ومفردات. الكتاب لا يطبع صفحة محتويات؛ تحققت من الصفحات 4-6 ومن تطابق عناوين الدروس."
+        },
+        {
+         "language": "French - Première langue (القصة: Le Comte de Monte-Cristo)",
+         "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Premiere_langue_francaise_Story_Sec3.pdf",
+         "status": "confirmed",
+         "source": "ocr-vision",
+         "index_pdf_page": "2-5 و62-66",
+         "units": [
+          {
+           "name": "Première partie",
+           "lessons": []
+          },
+          {
+           "name": "Deuxième partie",
+           "lessons": []
+          },
+          {
+           "name": "Troisième partie",
+           "lessons": []
+          }
+         ],
+         "units_note_ar": "رواية الكونت دى مونت كريستو لألكسندر دوما بتبسيط CLE International (Lectures CLE / En français facile، 1100 كلمة، 66 صفحة). ثلاثة أجزاء، ثم Vocabulaire ص61 وأسئلة الفهم (Questions pour comprendre) ص63-64."
+        }
+       ]
+      },
+      {
+       "subject": {
+        "name_ar": "الأحياء",
+        "name_en": "Biology"
+       },
+       "book": {
+        "title_ar": "الأحياء - كتاب الطالب",
+        "title_en": "Biology - Student Book",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Biology_ARABIC_Sec3.pdf",
+        "school_year": "2026-2027"
+       },
+       "status": "confirmed",
+       "units": [
+        {
+         "name": "الفصل الأول: الدعامة والحركة",
+         "lessons": []
+        },
+        {
+         "name": "الفصل الثاني: التنسيق الهرموني",
+         "lessons": []
+        },
+        {
+         "name": "الفصل الثالث: التكاثر",
+         "lessons": []
+        },
+        {
+         "name": "الفصل الرابع: المناعة",
+         "lessons": []
+        },
+        {
+         "name": "الفصل الخامس: الحمض النووي DNA",
+         "lessons": []
+        },
+        {
+         "name": "الفصل السادس: الأحماض النووية وتخليق البروتين",
+         "lessons": []
+        },
+        {
+         "name": "الفصل السابع: الأحياء وعلوم الأرض",
+         "lessons": []
+        }
+       ],
+       "units_note_ar": "فهرس الكتاب يسرد الفصول السبعة فقط، بلا تقسيم إلى دروس."
+      },
+      {
+       "subject": {
+        "name_ar": "الكيمياء",
+        "name_en": "Chemistry"
+       },
+       "book": {
+        "title_ar": "الكيمياء - كتاب الطالب",
+        "title_en": "Chemistry - Student Book",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Chemistry_Arabic_Sec3.pdf",
+        "school_year": "2026-2027"
+       },
+       "status": "confirmed",
+       "units": [
+        {
+         "name": "الباب الأول: العناصر الانتقالية",
+         "lessons": []
+        },
+        {
+         "name": "الباب الثاني: التحليل الكيميائي",
+         "lessons": []
+        },
+        {
+         "name": "الباب الثالث: الاتزان الكيميائي",
+         "lessons": []
+        },
+        {
+         "name": "الباب الرابع: الكيمياء الكهربية",
+         "lessons": []
+        },
+        {
+         "name": "الباب الخامس: الكيمياء العضوية",
+         "lessons": []
+        }
+       ],
+       "units_note_ar": "فهرس الكتاب يسرد الأبواب الخمسة فقط، بلا تقسيم إلى دروس."
+      },
+      {
+       "subject": {
+        "name_ar": "الفيزياء",
+        "name_en": "Physics"
+       },
+       "book": {
+        "title_ar": "الفيزياء - كتاب الطالب",
+        "title_en": "Physics - Student Book",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Physics_Arabic_Sec3.pdf",
+        "school_year": "2026-2027"
+       },
+       "status": "confirmed",
+       "units": [
+        {
+         "name": "الوحدة الأولى: الكهربية التيارية والكهرومغناطيسية",
+         "lessons": [
+          "الفصل الأول: التيار الكهربي وقانون أوم وقانون كيرتشوف",
+          "الفصل الثاني: التأثير المغناطيسي والتيار الكهربي",
+          "الفصل الثالث: الحث الكهرومغناطيسي",
+          "الفصل الرابع: دوائر التيار المتردد"
+         ]
+        },
+        {
+         "name": "الوحدة الثانية: مقدمة في الفيزياء الحديثة",
+         "lessons": [
+          "الفصل الخامس: ازدواجية الموجة والجسيم",
+          "الفصل السادس: الأطياف الذرية",
+          "الفصل السابع: الليزر",
+          "الفصل الثامن: الإلكترونيات الحديثة"
+         ]
+        }
+       ]
+      },
+      {
+       "subject": {
+        "name_ar": "التربية الدينية الإسلامية",
+        "name_en": "Islamic religious education"
+       },
+       "book": {
+        "title_ar": "التربية الدينية الإسلامية - كتاب الطالب",
+        "title_en": "Islamic Religious Education - Student Book",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Islamic_religion_Sec3.pdf",
+        "school_year": "2026-2027"
+       },
+       "status": "confirmed",
+       "units": [
+        {
+         "name": "الوحدة الأولى: دروس وعبر",
+         "lessons": [
+          "الدرس الأول: من وصايا لقمان الحكيم - سورة لقمان (تلاوة وحفظ وتفسير)",
+          "الدرس الثاني: الدعوة إلى الله",
+          "الدرس الثالث: دروس من غزوات الرسول"
+         ]
+        },
+        {
+         "name": "الوحدة الثانية: الإسلام والتنوع",
+         "lessons": [
+          "الدرس الأول: من السنن الكونية",
+          "الدرس الثاني: فضل الصلاة",
+          "الدرس الثالث: الملائكة وجوهر الإيمان"
+         ]
+        },
+        {
+         "name": "الوحدة الثالثة: التسامح في الإسلام",
+         "lessons": [
+          "الدرس الأول: جزاء الابتلاء",
+          "الدرس الثاني: الإسلام وقبول الآخر",
+          "الدرس الثالث: الإمام البخاري"
+         ]
+        },
+        {
+         "name": "الوحدة الرابعة: منزلة العقل في الإسلام",
+         "lessons": [
+          "الدرس الأول: الإسلام وعالم الغيب",
+          "الدرس الثاني: أساليب الرسول في الدعوة",
+          "الدرس الثالث: الإسلام وتحرير العقل"
+         ]
+        },
+        {
+         "name": "الوحدة الخامسة: التكافل في الإسلام",
+         "lessons": [
+          "الدرس الأول: الإسلام وفقه التكافل",
+          "الدرس الثاني: التكافل في الميراث",
+          "الدرس الثالث: سماحة الإسلام في احتساب الزكاة"
+         ]
+        },
+        {
+         "name": "الوحدة السادسة: الإسلام واللغة",
+         "lessons": [
+          "الدرس الأول: سورة النور - آداب وأحكام (تلاوة وحفظ وتفسير)",
+          "الدرس الثاني: من قصص الأنبياء في تحقيق العفة",
+          "الدرس الثالث: صيانة الأعراض في الإسلام"
+         ]
+        }
+       ]
+      },
+      {
+       "subject": {
+        "name_ar": "التربية الدينية المسيحية",
+        "name_en": "Christian religious education"
+       },
+       "book": {
+        "title_ar": "التربية الدينية المسيحية - كتاب الطالب",
+        "title_en": "Christian Religious Education - Student Book",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Christian_religion_Sec3.pdf",
+        "school_year": "2026-2027"
+       },
+       "status": "confirmed",
+       "units": [
+        {
+         "name": "الوحدة الأولى: العقيدة (ص1-34)",
+         "lessons": [
+          "الأعمال الإلهية للسيد المسيح له المجد",
+          "الصليب فى المسيحية",
+          "المجىء الثانى للسيد المسيح"
+         ]
+        },
+        {
+         "name": "الوحدة الثانية: العبادة (ص35-60)",
+         "lessons": [
+          "فاعلية الكتاب المقدس وعلاقتك به",
+          "معالم الطريق الروحى (الخلوة الروحية)",
+          "محفوظات"
+         ]
+        },
+        {
+         "name": "الوحدة الثالثة: بعض القضايا المعاصرة من منظور مسيحى (ص61-82)",
+         "lessons": [
+          "قضية الإلحاد",
+          "قضية الإدمان"
+         ]
+        },
+        {
+         "name": "الوحدة الرابعة: تاريخ الكنيسة (ص83-100)",
+         "lessons": [
+          "الكنائس والأديرة الأثرية فى مصر",
+          "العمل المسكونى ومجالس الكنائس"
+         ]
+        },
+        {
+         "name": "الوحدة الخامسة: القيم والعلاقات الإنسانية (ص101-133)",
+         "lessons": [
+          "مفهوم حياة الطهارة وأهميتها",
+          "النجاح رحلة وليس مرحلة",
+          "الزواج المسيحى"
+         ]
+        }
+       ],
+       "source": "ocr-vision",
+       "index_pdf_page": "6",
+       "units_note_ar": "الفهرس على صفحة PDF 6 (ص5). بعده الاختبارات العامة ص134-136."
+      },
+      {
+       "subject": {
+        "name_ar": "اللغة الأجنبية الثانية",
+        "name_en": "Second foreign language"
+       },
+       "book": {
+        "title_ar": "كتب اللغة الأجنبية الثانية (فرنسي/ألماني/إيطالي/إسباني/إنجليزي)",
+        "title_en": "Second foreign language books",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Une_deuxieme_langue_francaise_Sec3.pdf",
+        "school_year": "2026-2027"
+       },
+       "status": "confirmed",
+       "units": [
+        {
+         "name": "الفرنسية كلغة ثانية - Unité 1: Le Club des sportifs",
+         "lessons": [
+          "Leçon 1 - Dire quel sport on fait",
+          "Leçon 2 - Exprimer la possession",
+          "Leçon 3 - Proposer, accepter ou refuser des activités"
+         ]
+        },
+        {
+         "name": "الفرنسية كلغة ثانية - Unité 2: Le Club des gourmands",
+         "lessons": [
+          "Leçon 1 - Parler des aliments et des boissons",
+          "Leçon 2 - Parler de quelque chose sans dire son nom",
+          "Leçon 3 - Exprimer des quantités"
+         ]
+        },
+        {
+         "name": "الفرنسية كلغة ثانية - Unité 3: Le Club des explorateurs",
+         "lessons": [
+          "Leçon 1 - Dire ce qu'on sait faire",
+          "Leçon 2 - Demander et donner une explication",
+          "Leçon 3 - Raconter au passé"
+         ]
+        },
+        {
+         "name": "الفرنسية كلغة ثانية - Unité 4: Le Club des voyageurs",
+         "lessons": [
+          "Leçon 1 - Parler des moyens de transport",
+          "Leçon 2 - Dire où on est / où on va",
+          "Leçon 3 - Exprimer la douleur physique, des sensations"
+         ]
+        }
+       ],
+       "variants": [
+        {
+         "language": "English",
+         "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/English_Second_Language_SEC3_Tr1.pdf",
+         "status": "confirmed",
+         "units": [
+          {
+           "name": "Unit 1 - Learning & Ambition",
+           "lessons": [
+            "Lesson 1 - Learning for the Future",
+            "Lesson 2 - A School Project",
+            "Lesson 3 - Planning for Success",
+            "Lesson 4 - A Social Media Reflection"
+           ]
+          },
+          {
+           "name": "Unit 2 - Sports & Community",
+           "lessons": [
+            "Lesson 1 - Sports for a Better Community",
+            "Lesson 2 - Community Sports Events",
+            "Lesson 3 - Sports & Community Heroes",
+            "Lesson 4 - Taking Action!"
+           ]
+          },
+          {
+           "name": "Unit 3 - Jobs & Technology",
+           "lessons": [
+            "Lesson 1 - Jobs around Us",
+            "Lesson 2 - Technology at Work",
+            "Lesson 3 - Teamwork & Jobs",
+            "Lesson 4 - Jobs and Technology"
+           ]
+          },
+          {
+           "name": "Review 1",
+           "lessons": []
+          }
+         ]
+        },
+        {
+         "language": "Italian",
+         "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Italiano_language_Sec3.pdf",
+         "status": "confirmed",
+         "units": [
+          {
+           "name": "Unità 1 - Progetti... extrascolastici",
+           "lessons": []
+          },
+          {
+           "name": "Unità 2 - Saremo tutti delle stelle!",
+           "lessons": []
+          },
+          {
+           "name": "Unità 3 - Ambiente ed ecologia",
+           "lessons": []
+          },
+          {
+           "name": "Unità 4 - L'ho sentita!",
+           "lessons": []
+          }
+         ]
+        },
+        {
+         "language": "German",
+         "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Deutsch_language_Sec3.pdf",
+         "status": "confirmed",
+         "source": "ocr-vision",
+         "index_pdf_page": "4-5",
+         "units": [
+          {
+           "name": "Lektion 10: Gesundheit (ص8)",
+           "lessons": [
+            "Schritt A",
+            "Schritt B",
+            "Schritt C",
+            "Schritt D",
+            "Schritt E",
+            "Übersicht: Grammatik",
+            "Zwischenspiel"
+           ]
+          },
+          {
+           "name": "Lektion 11: In der Stadt unterwegs (ص18)",
+           "lessons": [
+            "Schritt A",
+            "Schritt B",
+            "Schritt C",
+            "Schritt D",
+            "Schritt E",
+            "Übersicht: Grammatik",
+            "Zwischenspiel"
+           ]
+          },
+          {
+           "name": "Lektion 12: Der Kunde ist König (ص28)",
+           "lessons": [
+            "Schritt A",
+            "Schritt B",
+            "Schritt C",
+            "Schritt D",
+            "Schritt E",
+            "Übersicht: Grammatik",
+            "Zwischenspiel"
+           ]
+          },
+          {
+           "name": "Lektion 13: Neue Kleider (ص38)",
+           "lessons": [
+            "Schritt A",
+            "Schritt B",
+            "Schritt C",
+            "Schritt D",
+            "Schritt E",
+            "Übersicht: Grammatik",
+            "Zwischenspiel"
+           ]
+          },
+          {
+           "name": "Lektion 14: Feste (ص48)",
+           "lessons": [
+            "Schritt A",
+            "Schritt B",
+            "Schritt C",
+            "Schritt D",
+            "Schritt E",
+            "Übersicht: Grammatik",
+            "Zwischenspiel"
+           ]
+          },
+          {
+           "name": "Arbeitsbuch Lektionen 10-14 (ص60)",
+           "lessons": []
+          },
+          {
+           "name": "Wiederholungsstationen (ص105)",
+           "lessons": []
+          },
+          {
+           "name": "Prüfungstraining (ص114)",
+           "lessons": []
+          },
+          {
+           "name": "Grammatikübersicht (ص126)",
+           "lessons": []
+          }
+         ],
+         "units_note_ar": "كتاب Kursbuch + Arbeitsbuch من سلسلة Schritte international، الفصل الأول = Lektionen 10-14. الفهرس على صفحتى PDF 4-5 (ص4-5)."
+        },
+        {
+         "language": "Spanish",
+         "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Espanol_language_Sec3.pdf",
+         "status": "confirmed",
+         "source": "ocr-vision",
+         "index_pdf_page": "8-9",
+         "units": [
+          {
+           "name": "Lección 14: En mi tiempo libre...",
+           "lessons": []
+          },
+          {
+           "name": "Lección 15: Mi personaje",
+           "lessons": []
+          },
+          {
+           "name": "Lección 16: En Internet",
+           "lessons": []
+          },
+          {
+           "name": "Lección 17: ¿Qué voy a ser de mayor?",
+           "lessons": []
+          },
+          {
+           "name": "Lección 18: En el centro comercial",
+           "lessons": []
+          },
+          {
+           "name": "Lección 19: En el país del Nilo",
+           "lessons": []
+          },
+          {
+           "name": "Lección 20: En tiempos del faraón",
+           "lessons": []
+          },
+          {
+           "name": "Lección 21: ¡Buena idea!",
+           "lessons": []
+          },
+          {
+           "name": "Lección 22: Deporte y vida sana",
+           "lessons": []
+          }
+         ],
+         "units_note_ar": "¡VALE! Volumen 3: 9 وحدات (Lecciones 14-22) + Para recordar 3. الفهرس على صفحتى PDF 8-9. كل وحدة تعرض المحتويات الوظيفية والمعجمية والنحوية ولا تنقسم إلى دروس مرقمة، لذلك لم أسجل دروسًا داخل الوحدات."
+        }
+       ]
+      },
+      {
+       "subject": {
+        "name_ar": "التربية الوطنية",
+        "name_en": "National education"
+       },
+       "book": {
+        "title_ar": "التربية الوطنية - كتاب الطالب",
+        "title_en": "National Education - Student Book",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/National_Education_Sec3_tr1.pdf",
+        "school_year": "2026-2027"
+       },
+       "status": "confirmed",
+       "units": [
+        {
+         "name": "الفصل الأول: القانون والدستور",
+         "lessons": [
+          "أولًا: الأخلاق",
+          "ثانيًا: القانون",
+          "ثالثًا: العلاقة بين قواعد القانون ومبادئ الأخلاق وتعاليم الدين",
+          "رابعًا: الدستور",
+          "خامسًا: الدستور المصري 2014م",
+          "سادسًا: المحكمة الدستورية العليا",
+          "سابعًا: أهمية الدستور والقانون"
+         ]
+        },
+        {
+         "name": "الفصل الثاني: الديمقراطية",
+         "lessons": [
+          "أولًا: الديمقراطية وعلاقتها بالمفاهيم الأخرى",
+          "ثانيًا: نشأة وتطور مفهوم الديمقراطية",
+          "ثالثًا: خصائص الديمقراطية",
+          "رابعًا: أهمية الديمقراطية",
+          "خامسًا: مقومات الديمقراطية",
+          "سادسًا: صور الديمقراطية",
+          "سابعًا: تحديات تحقيق الديمقراطية"
+         ]
+        },
+        {
+         "name": "الفصل الثالث: الأحزاب السياسية",
+         "lessons": [
+          "أولًا: مفهوم الحزب السياسي",
+          "ثانيًا: شروط تأسيس الحزب السياسي",
+          "ثالثًا: خصائص الأحزاب السياسية",
+          "رابعًا: مبادئ الأحزاب السياسية في مصر",
+          "خامسًا: أهداف الأحزاب السياسية",
+          "سادسًا: وظائف الأحزاب السياسية",
+          "سابعًا: الأحزاب السياسية في مصر (نشأتها وتطورها)"
+         ]
+        },
+        {
+         "name": "الفصل الرابع: المشاركة السياسية",
+         "lessons": [
+          "أولًا: مفهوم المشاركة السياسية",
+          "ثانيًا: خصائص المشاركة السياسية",
+          "ثالثًا: صور المشاركة السياسية",
+          "رابعًا: دوافع المشاركة السياسية",
+          "خامسًا: متطلبات المشاركة السياسية",
+          "سادسًا: آليات تفعيل المشاركة السياسية",
+          "سابعًا: الدستور والمشاركة السياسية",
+          "ثامنًا: واقع المشاركة السياسية في المجتمع المصري",
+          "تاسعًا: العملية الانتخابية",
+          "عاشرًا: أنظمة الانتخابات",
+          "الحادي عشر: الثورات نموذج للمشاركة السياسية (دراسة تحليلية)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "track": "3elmi-riyada",
+     "name_ar": "الشعبة العلمية - رياضيات",
+     "name_en": "Scientific - Mathematics (3elmi riyada)",
+     "subjects": [
+      {
+       "subject": {
+        "name_ar": "اللغة العربية",
+        "name_en": "Arabic language"
+       },
+       "book": {
+        "title_ar": "اللغة العربية - كتاب الطالب",
+        "title_en": "Arabic Language - Student Book",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Arabic_language_Sec3.pdf",
+        "school_year": "2026-2027"
+       },
+       "status": "confirmed",
+       "same_as": "3elmi-3oloom/اللغة العربية",
+       "units": [
+        {
+         "name": "القراءة العربية",
+         "lessons": [
+          "إرادة التغيير",
+          "أبو الريحان البيروني",
+          "القدس مدينة عربية إسلامية",
+          "العلم في الإسلام",
+          "قيم إنسانية"
+         ]
+        },
+        {
+         "name": "الأدب والنصوص: الشعر ومدارسه",
+         "lessons": [
+          "مدرسة الإحياء والبعث وجيل التطوير",
+          "أحمد شوقي",
+          "غربة وحنين - لأحمد شوقي",
+          "المدارس الرومانتيكية في الشعر العربي",
+          "الاتجاه الوجداني",
+          "المساء - لخليل مطران",
+          "مدرسة الديوان",
+          "في رثاء مي - للعقاد",
+          "مدرسة أبولو",
+          "أهواك يا وطني - محمود حسن إسماعيل",
+          "مدرسة المهاجر",
+          "من أنت يا نفسي - ميخائيل نعيمة",
+          "الواقعية والشعر الجديد",
+          "المدرسة الجديدة",
+          "النسور - لمحمد إبراهيم أبو سنة"
+         ]
+        },
+        {
+         "name": "الأدب والنصوص: النثر وفنونه",
+         "lessons": [
+          "المقال",
+          "التكافل الاجتماعي في الإسلام - أحمد حسن الزيات",
+          "الرواية",
+          "القصة القصيرة",
+          "الكنيسة نورت - إبراهيم أصلان",
+          "المسرحية"
+         ]
+        },
+        {
+         "name": "البلاغة: مفاهيم نقدية",
+         "lessons": [
+          "التجربة الشعرية",
+          "الوحدة الفنية"
+         ]
+        },
+        {
+         "name": "التدريبات اللغوية",
+         "lessons": [
+          "الوحدة الأولى: النطق والإملاء",
+          "الوحدة الثانية: الأبنية",
+          "الوحدة الثالثة: النواسخ",
+          "الوحدة الرابعة: إعراب الاسم",
+          "الوحدة الخامسة: إعراب الفعل",
+          "الوحدة السادسة: الأدوات",
+          "الوحدة السابعة: الممنوع من الصرف",
+          "تدريبات عامة"
+         ]
+        }
+       ]
+      },
+      {
+       "subject": {
+        "name_ar": "اللغة الأجنبية الأولى (الإنجليزية)",
+        "name_en": "First foreign language (English)"
+       },
+       "book": {
+        "title_ar": "اللغة الانجليزية (New Hello)",
+        "title_en": "English - New Hello (Student Book, Term 1)",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/English_language_Sec3_tr1.pdf",
+        "school_year": "2026-2027"
+       },
+       "status": "confirmed",
+       "same_as": "3elmi-3oloom/اللغة الإنجليزية",
+       "units": [
+        {
+         "name": "Unit 1 - Inside the World of Care",
+         "lessons": []
+        },
+        {
+         "name": "Unit 2 - The Power of Machines",
+         "lessons": []
+        },
+        {
+         "name": "Unit 3 - Protect Nature, Protect Future",
+         "lessons": []
+        },
+        {
+         "name": "Review 1",
+         "lessons": []
+        },
+        {
+         "name": "Unit 4 - Marine Life",
+         "lessons": []
+        },
+        {
+         "name": "Unit 5 - From Muscles to Mindset",
+         "lessons": []
+        },
+        {
+         "name": "Unit 6 - Let's Hang Out!",
+         "lessons": []
+        },
+        {
+         "name": "Review 2",
+         "lessons": []
+        }
+       ],
+       "variants": [
+        {
+         "language": "French - Première langue (كتاب الطالب: Champion 3, CLE International)",
+         "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Premiere_langue_francaise_SB_Sec3.pdf",
+         "status": "confirmed",
+         "source": "ocr-vision",
+         "index_pdf_page": "130-131",
+         "units": [
+          {
+           "name": "Leçon 1 (ص4)",
+           "lessons": [
+            "Une nouvelle créatrice",
+            "Curriculum vitae"
+           ]
+          },
+          {
+           "name": "Leçon 2 (ص8)",
+           "lessons": [
+            "Apprendre une langue étrangère",
+            "Quel type d'étudiant(e) êtes-vous ?"
+           ]
+          },
+          {
+           "name": "Leçon 3 (ص12)",
+           "lessons": [
+            "Suppositions",
+            "Donner votre avis"
+           ]
+          },
+          {
+           "name": "Leçon 4 (ص16)",
+           "lessons": [
+            "Quelle époque !",
+            "Le gymnase de Nancy"
+           ]
+          },
+          {
+           "name": "Leçon 5 (ص20)",
+           "lessons": [
+            "La ligne des Cévennes",
+            "La protection d'un site naturel"
+           ]
+          },
+          {
+           "name": "Leçon 6 (ص24)",
+           "lessons": [
+            "La protection des animaux sauvages",
+            "Après la tempête"
+           ]
+          },
+          {
+           "name": "Bilan 1 (ص28)",
+           "lessons": []
+          },
+          {
+           "name": "Leçon 7 (ص30)",
+           "lessons": [
+            "Les grands événements",
+            "La découverte"
+           ]
+          },
+          {
+           "name": "Leçon 8 (ص34)",
+           "lessons": [
+            "Coup de cœur",
+            "Le jean"
+           ]
+          },
+          {
+           "name": "Leçon 9 (ص38)",
+           "lessons": [
+            "L'entreprise en difficulté",
+            "Ces innovations, aux conséquences imprévisibles"
+           ]
+          },
+          {
+           "name": "Leçon 10 (ص42)",
+           "lessons": [
+            "Accidents de la route",
+            "Journée sans achats"
+           ]
+          },
+          {
+           "name": "Leçon 11 (ص46)",
+           "lessons": [
+            "Dépenses des Français",
+            "Différents types de lettres"
+           ]
+          },
+          {
+           "name": "Leçon 12 (ص50)",
+           "lessons": [
+            "Opinions",
+            "Un objet témoin de votre époque"
+           ]
+          },
+          {
+           "name": "Bilan 2 (ص54)",
+           "lessons": []
+          },
+          {
+           "name": "Leçon 13 (ص56)",
+           "lessons": [
+            "Un chercheur",
+            "Une vie pour la science"
+           ]
+          },
+          {
+           "name": "Leçon 14 (ص60)",
+           "lessons": [
+            "Ecoles, écoles",
+            "La parole est aux parents"
+           ]
+          },
+          {
+           "name": "Leçon 15 (ص64)",
+           "lessons": [
+            "Projets",
+            "Pour une meilleure qualité de vie dans votre quartier"
+           ]
+          },
+          {
+           "name": "Leçon 16 (ص68)",
+           "lessons": [
+            "La terre se réchauffe",
+            "Effets du réchauffement de la planète"
+           ]
+          },
+          {
+           "name": "Leçon 17 (ص72)",
+           "lessons": [
+            "Deux femmes, deux générations",
+            "Paroles de parents et de jeunes"
+           ]
+          },
+          {
+           "name": "Leçon 18 (ص76)",
+           "lessons": [
+            "Un petit service",
+            "Les maladresses de Valentine"
+           ]
+          },
+          {
+           "name": "Bilan 3 (ص80)",
+           "lessons": []
+          }
+         ],
+         "units_note_ar": "جدول المحتويات (Tableau des contenus) فى آخر الكتاب، صفحتى PDF 130-131. 18 درسًا (leçons) و3 امتحانات مرحلية (Bilans)، كل درس بعملين (مستندان)."
+        },
+        {
+         "language": "French - Première langue (كراسة التدريبات: Champion 3 Cahier d'exercices)",
+         "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Premiere_langue_francaise_WB_Sec3.pdf",
+         "status": "confirmed",
+         "source": "ocr-vision",
+         "index_pdf_page": "4-6",
+         "units": [
+          {
+           "name": "تمارين موازية لدروس كتاب الطالب (Leçons 1-18)",
+           "lessons": [
+            "Une nouvelle créatrice",
+            "Apprendre une langue étrangère",
+            "Suppositions",
+            "Quelle époque !",
+            "La ligne des Cévennes",
+            "La protection des animaux sauvages",
+            "Les grands événements",
+            "Coup de cœur",
+            "L'entreprise en difficulté",
+            "Accidents de la route",
+            "Dépenses des Français",
+            "Opinions",
+            "Un chercheur",
+            "Ecoles, écoles",
+            "Projets",
+            "La terre se réchauffe",
+            "Deux femmes, deux générations",
+            "Un petit service"
+           ]
+          }
+         ],
+         "units_note_ar": "81 صفحة. كل درس يبدأ بصفحة تمارين تحمل نفس عنوان درس كتاب الطالب، وتشمل Production écrite ومفردات. الكتاب لا يطبع صفحة محتويات؛ تحققت من الصفحات 4-6 ومن تطابق عناوين الدروس."
+        },
+        {
+         "language": "French - Première langue (القصة: Le Comte de Monte-Cristo)",
+         "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Premiere_langue_francaise_Story_Sec3.pdf",
+         "status": "confirmed",
+         "source": "ocr-vision",
+         "index_pdf_page": "2-5 و62-66",
+         "units": [
+          {
+           "name": "Première partie",
+           "lessons": []
+          },
+          {
+           "name": "Deuxième partie",
+           "lessons": []
+          },
+          {
+           "name": "Troisième partie",
+           "lessons": []
+          }
+         ],
+         "units_note_ar": "رواية الكونت دى مونت كريستو لألكسندر دوما بتبسيط CLE International (Lectures CLE / En français facile، 1100 كلمة، 66 صفحة). ثلاثة أجزاء، ثم Vocabulaire ص61 وأسئلة الفهم (Questions pour comprendre) ص63-64."
+        }
+       ]
+      },
+      {
+       "subject": {
+        "name_ar": "الرياضيات البحتة",
+        "name_en": "Pure mathematics"
+       },
+       "book": {
+        "title_ar": "الرياضيات البحتة - كتاب الطالب",
+        "title_en": "Pure Mathematics - Student Book",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/pure_Mathematics_ARABIC_Sec3.pdf",
+        "school_year": "2026-2027"
+       },
+       "status": "confirmed",
+       "units": [
+        {
+         "name": "أولًا: الجبر والهندسة الفراغية - الوحدة الأولى: نظرية ذات الحدين",
+         "lessons": [
+          "1-1 نظرية ذات الحدين بأُس صحيح موجب",
+          "2-1 إيجاد الحد المشتمل على س من مفكوك ذات الحدين",
+          "3-1 النسبة بين حدين متتاليين من مفكوك ذات الحدين"
+         ]
+        },
+        {
+         "name": "الوحدة الثانية: الأعداد المركبة",
+         "lessons": [
+          "1-2 الصورة المثلثية للعدد المركب",
+          "2-2 نظرية ديموافر",
+          "3-2 الجذور التكعيبية للواحد الصحيح"
+         ]
+        },
+        {
+         "name": "الوحدة الثالثة: الهندسة والقياس في بعدين وثلاثة أبعاد",
+         "lessons": [
+          "1-3 النظام الإحداثي المتعامد في ثلاثة أبعاد",
+          "2-3 المتجهات في الفراغ",
+          "3-3 ضرب المتجهات"
+         ]
+        },
+        {
+         "name": "الوحدة الرابعة: الخطوط المستقيمة والمستويات في الفراغ",
+         "lessons": [
+          "1-4 معادلة المستقيم في الفراغ",
+          "2-4 معادلة المستوى في الفراغ"
+         ]
+        },
+        {
+         "name": "ثانيًا: التفاضل والتكامل - الوحدة الأولى: الاشتقاق وتطبيقاته",
+         "lessons": [
+          "1-1 الاشتقاق الضمني والبارامتري",
+          "2-1 المشتقات العليا للدالة",
+          "3-1 مشتقات الدوال الأسية واللوغاريتمية",
+          "4-1 المعدلات الزمنية المرتبطة"
+         ]
+        },
+        {
+         "name": "الوحدة الثانية: سلوك الدالة ورسم المنحنيات",
+         "lessons": [
+          "1-2 تزايد وتناقص الدوال",
+          "2-2 القيم العظمى والصغرى (القيم القصوى)",
+          "3-2 دراسة المنحنيات",
+          "4-2 تطبيقات على القيم العظمى والصغرى"
+         ]
+        },
+        {
+         "name": "الوحدة الثالثة: التكامل المحدد وتطبيقاته",
+         "lessons": [
+          "1-3 تكامل الدوال الأسية واللوغاريتمية",
+          "2-3 طرق التكامل",
+          "3-3 التكامل المحدد",
+          "4-3 تطبيقات على التكامل المحدد"
+         ]
+        }
+       ]
+      },
+      {
+       "subject": {
+        "name_ar": "الرياضيات التطبيقية",
+        "name_en": "Applied mathematics"
+       },
+       "book": {
+        "title_ar": "الرياضيات التطبيقية - كتاب الطالب",
+        "title_en": "Applied Mathematics - Student Book",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/applied_Mathematics_ARABIC_Sec3.pdf",
+        "school_year": "2026-2027"
+       },
+       "status": "confirmed",
+       "units": [
+        {
+         "name": "أولًا: الاستاتيكا - الوحدة الأولى: العزوم",
+         "lessons": [
+          "1-1 عزم قوة بالنسبة لنقطة في نظام إحداثي ثنائي الإبعاد"
+         ]
+        },
+        {
+         "name": "الوحدة الثانية: القوى المستوية",
+         "lessons": [
+          "1-2 محصلة القوى المتوازية المستوية",
+          "2-2 اتزان مجموعة من القوى المستوية"
+         ]
+        },
+        {
+         "name": "الوحدة الثالثة: الازدواجات",
+         "lessons": [
+          "1-3 الازدواجات",
+          "2-3 الازدواج المحصل"
+         ]
+        },
+        {
+         "name": "ثانيًا: الديناميكا - الوحدة الأولى: الحركة في خط مستقيم",
+         "lessons": [
+          "1-1 تفاضل وتكامل الدوال المتجهة"
+         ]
+        },
+        {
+         "name": "الوحدة الثانية: تطبيقات على قوانين نيوتن للحركة",
+         "lessons": [
+          "1-2 حركة الأجسام متغيرة الكتلة أو العجلة",
+          "2-2 حركة الأجسام المتصلة",
+          "3-2 الدفع"
+         ]
+        },
+        {
+         "name": "الوحدة الثالثة: الشغل، الطاقة، القدرة",
+         "lessons": [
+          "1-3 الشغل",
+          "2-3 الطاقة",
+          "3-3 القدرة"
+         ]
+        }
+       ]
+      },
+      {
+       "subject": {
+        "name_ar": "الكيمياء",
+        "name_en": "Chemistry"
+       },
+       "book": {
+        "title_ar": "الكيمياء - كتاب الطالب",
+        "title_en": "Chemistry - Student Book",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Chemistry_Arabic_Sec3.pdf",
+        "school_year": "2026-2027"
+       },
+       "status": "confirmed",
+       "same_as": "3elmi-3oloom/الكيمياء",
+       "units": [
+        {
+         "name": "الباب الأول: العناصر الانتقالية",
+         "lessons": []
+        },
+        {
+         "name": "الباب الثاني: التحليل الكيميائي",
+         "lessons": []
+        },
+        {
+         "name": "الباب الثالث: الاتزان الكيميائي",
+         "lessons": []
+        },
+        {
+         "name": "الباب الرابع: الكيمياء الكهربية",
+         "lessons": []
+        },
+        {
+         "name": "الباب الخامس: الكيمياء العضوية",
+         "lessons": []
+        }
+       ]
+      },
+      {
+       "subject": {
+        "name_ar": "الفيزياء",
+        "name_en": "Physics"
+       },
+       "book": {
+        "title_ar": "الفيزياء - كتاب الطالب",
+        "title_en": "Physics - Student Book",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Physics_Arabic_Sec3.pdf",
+        "school_year": "2026-2027"
+       },
+       "status": "confirmed",
+       "same_as": "3elmi-3oloom/الفيزياء",
+       "units": [
+        {
+         "name": "الوحدة الأولى: الكهربية التيارية والكهرومغناطيسية",
+         "lessons": [
+          "الفصل الأول: التيار الكهربي وقانون أوم وقانون كيرتشوف",
+          "الفصل الثاني: التأثير المغناطيسي والتيار الكهربي",
+          "الفصل الثالث: الحث الكهرومغناطيسي",
+          "الفصل الرابع: دوائر التيار المتردد"
+         ]
+        },
+        {
+         "name": "الوحدة الثانية: مقدمة في الفيزياء الحديثة",
+         "lessons": [
+          "الفصل الخامس: ازدواجية الموجة والجسيم",
+          "الفصل السادس: الأطياف الذرية",
+          "الفصل السابع: الليزر",
+          "الفصل الثامن: الإلكترونيات الحديثة"
+         ]
+        }
+       ]
+      },
+      {
+       "subject": {
+        "name_ar": "التربية الدينية الإسلامية",
+        "name_en": "Islamic religious education"
+       },
+       "book": {
+        "title_ar": "التربية الدينية الإسلامية - كتاب الطالب",
+        "title_en": "Islamic Religious Education - Student Book",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Islamic_religion_Sec3.pdf",
+        "school_year": "2026-2027"
+       },
+       "status": "confirmed",
+       "same_as": "3elmi-3oloom/التربية الدينية الإسلامية",
+       "units": [
+        {
+         "name": "الوحدة الأولى: دروس وعبر",
+         "lessons": [
+          "الدرس الأول: من وصايا لقمان الحكيم - سورة لقمان (تلاوة وحفظ وتفسير)",
+          "الدرس الثاني: الدعوة إلى الله",
+          "الدرس الثالث: دروس من غزوات الرسول"
+         ]
+        },
+        {
+         "name": "الوحدة الثانية: الإسلام والتنوع",
+         "lessons": [
+          "الدرس الأول: من السنن الكونية",
+          "الدرس الثاني: فضل الصلاة",
+          "الدرس الثالث: الملائكة وجوهر الإيمان"
+         ]
+        },
+        {
+         "name": "الوحدة الثالثة: التسامح في الإسلام",
+         "lessons": [
+          "الدرس الأول: جزاء الابتلاء",
+          "الدرس الثاني: الإسلام وقبول الآخر",
+          "الدرس الثالث: الإمام البخاري"
+         ]
+        },
+        {
+         "name": "الوحدة الرابعة: منزلة العقل في الإسلام",
+         "lessons": [
+          "الدرس الأول: الإسلام وعالم الغيب",
+          "الدرس الثاني: أساليب الرسول في الدعوة",
+          "الدرس الثالث: الإسلام وتحرير العقل"
+         ]
+        },
+        {
+         "name": "الوحدة الخامسة: التكافل في الإسلام",
+         "lessons": [
+          "الدرس الأول: الإسلام وفقه التكافل",
+          "الدرس الثاني: التكافل في الميراث",
+          "الدرس الثالث: سماحة الإسلام في احتساب الزكاة"
+         ]
+        },
+        {
+         "name": "الوحدة السادسة: الإسلام واللغة",
+         "lessons": [
+          "الدرس الأول: سورة النور - آداب وأحكام (تلاوة وحفظ وتفسير)",
+          "الدرس الثاني: من قصص الأنبياء في تحقيق العفة",
+          "الدرس الثالث: صيانة الأعراض في الإسلام"
+         ]
+        }
+       ]
+      },
+      {
+       "subject": {
+        "name_ar": "التربية الدينية المسيحية",
+        "name_en": "Christian religious education"
+       },
+       "book": {
+        "title_ar": "التربية الدينية المسيحية - كتاب الطالب",
+        "title_en": "Christian Religious Education - Student Book",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Christian_religion_Sec3.pdf",
+        "school_year": "2026-2027"
+       },
+       "status": "confirmed",
+       "units": [
+        {
+         "name": "الوحدة الأولى: العقيدة (ص1-34)",
+         "lessons": [
+          "الأعمال الإلهية للسيد المسيح له المجد",
+          "الصليب فى المسيحية",
+          "المجىء الثانى للسيد المسيح"
+         ]
+        },
+        {
+         "name": "الوحدة الثانية: العبادة (ص35-60)",
+         "lessons": [
+          "فاعلية الكتاب المقدس وعلاقتك به",
+          "معالم الطريق الروحى (الخلوة الروحية)",
+          "محفوظات"
+         ]
+        },
+        {
+         "name": "الوحدة الثالثة: بعض القضايا المعاصرة من منظور مسيحى (ص61-82)",
+         "lessons": [
+          "قضية الإلحاد",
+          "قضية الإدمان"
+         ]
+        },
+        {
+         "name": "الوحدة الرابعة: تاريخ الكنيسة (ص83-100)",
+         "lessons": [
+          "الكنائس والأديرة الأثرية فى مصر",
+          "العمل المسكونى ومجالس الكنائس"
+         ]
+        },
+        {
+         "name": "الوحدة الخامسة: القيم والعلاقات الإنسانية (ص101-133)",
+         "lessons": [
+          "مفهوم حياة الطهارة وأهميتها",
+          "النجاح رحلة وليس مرحلة",
+          "الزواج المسيحى"
+         ]
+        }
+       ],
+       "source": "ocr-vision",
+       "index_pdf_page": "6",
+       "units_note_ar": "الفهرس على صفحة PDF 6 (ص5). بعده الاختبارات العامة ص134-136."
+      },
+      {
+       "subject": {
+        "name_ar": "اللغة الأجنبية الثانية",
+        "name_en": "Second foreign language"
+       },
+       "book": {
+        "title_ar": "كتب اللغة الأجنبية الثانية",
+        "title_en": "Second foreign language books",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Une_deuxieme_langue_francaise_Sec3.pdf",
+        "school_year": "2026-2027"
+       },
+       "status": "confirmed",
+       "same_as": "3elmi-3oloom/اللغة الأجنبية الثانية",
+       "units": [
+        {
+         "name": "الفرنسية كلغة ثانية - Unité 1: Le Club des sportifs",
+         "lessons": [
+          "Leçon 1 - Dire quel sport on fait",
+          "Leçon 2 - Exprimer la possession",
+          "Leçon 3 - Proposer, accepter ou refuser des activités"
+         ]
+        },
+        {
+         "name": "الفرنسية كلغة ثانية - Unité 2: Le Club des gourmands",
+         "lessons": [
+          "Leçon 1 - Parler des aliments et des boissons",
+          "Leçon 2 - Parler de quelque chose sans dire son nom",
+          "Leçon 3 - Exprimer des quantités"
+         ]
+        },
+        {
+         "name": "الفرنسية كلغة ثانية - Unité 3: Le Club des explorateurs",
+         "lessons": [
+          "Leçon 1 - Dire ce qu'on sait faire",
+          "Leçon 2 - Demander et donner une explication",
+          "Leçon 3 - Raconter au passé"
+         ]
+        },
+        {
+         "name": "الفرنسية كلغة ثانية - Unité 4: Le Club des voyageurs",
+         "lessons": [
+          "Leçon 1 - Parler des moyens de transport",
+          "Leçon 2 - Dire où on est / où on va",
+          "Leçon 3 - Exprimer la douleur physique, des sensations"
+         ]
+        }
+       ]
+      },
+      {
+       "subject": {
+        "name_ar": "التربية الوطنية",
+        "name_en": "National education"
+       },
+       "book": {
+        "title_ar": "التربية الوطنية - كتاب الطالب",
+        "title_en": "National Education - Student Book",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/National_Education_Sec3_tr1.pdf",
+        "school_year": "2026-2027"
+       },
+       "status": "confirmed",
+       "same_as": "3elmi-3oloom/التربية الوطنية",
+       "units": [
+        {
+         "name": "الفصل الأول: القانون والدستور",
+         "lessons": [
+          "أولًا: الأخلاق",
+          "ثانيًا: القانون",
+          "ثالثًا: العلاقة بين قواعد القانون ومبادئ الأخلاق وتعاليم الدين",
+          "رابعًا: الدستور",
+          "خامسًا: الدستور المصري 2014م",
+          "سادسًا: المحكمة الدستورية العليا",
+          "سابعًا: أهمية الدستور والقانون"
+         ]
+        },
+        {
+         "name": "الفصل الثاني: الديمقراطية",
+         "lessons": [
+          "أولًا: الديمقراطية وعلاقتها بالمفاهيم الأخرى",
+          "ثانيًا: نشأة وتطور مفهوم الديمقراطية",
+          "ثالثًا: خصائص الديمقراطية",
+          "رابعًا: أهمية الديمقراطية",
+          "خامسًا: مقومات الديمقراطية",
+          "سادسًا: صور الديمقراطية",
+          "سابعًا: تحديات تحقيق الديمقراطية"
+         ]
+        },
+        {
+         "name": "الفصل الثالث: الأحزاب السياسية",
+         "lessons": [
+          "أولًا: مفهوم الحزب السياسي",
+          "ثانيًا: شروط تأسيس الحزب السياسي",
+          "ثالثًا: خصائص الأحزاب السياسية",
+          "رابعًا: مبادئ الأحزاب السياسية في مصر",
+          "خامسًا: أهداف الأحزاب السياسية",
+          "سادسًا: وظائف الأحزاب السياسية",
+          "سابعًا: الأحزاب السياسية في مصر (نشأتها وتطورها)"
+         ]
+        },
+        {
+         "name": "الفصل الرابع: المشاركة السياسية",
+         "lessons": [
+          "أولًا: مفهوم المشاركة السياسية",
+          "ثانيًا: خصائص المشاركة السياسية",
+          "ثالثًا: صور المشاركة السياسية",
+          "رابعًا: دوافع المشاركة السياسية",
+          "خامسًا: متطلبات المشاركة السياسية",
+          "سادسًا: آليات تفعيل المشاركة السياسية",
+          "سابعًا: الدستور والمشاركة السياسية",
+          "ثامنًا: واقع المشاركة السياسية في المجتمع المصري",
+          "تاسعًا: العملية الانتخابية",
+          "عاشرًا: أنظمة الانتخابات",
+          "الحادي عشر: الثورات نموذج للمشاركة السياسية (دراسة تحليلية)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "track": "adabi",
+     "name_ar": "الشعبة الأدبية",
+     "name_en": "Literary (adabi)",
+     "subjects": [
+      {
+       "subject": {
+        "name_ar": "اللغة العربية",
+        "name_en": "Arabic language"
+       },
+       "book": {
+        "title_ar": "اللغة العربية - كتاب الطالب",
+        "title_en": "Arabic Language - Student Book",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Arabic_language_Sec3.pdf",
+        "school_year": "2026-2027"
+       },
+       "status": "confirmed",
+       "same_as": "3elmi-3oloom/اللغة العربية",
+       "units": [
+        {
+         "name": "القراءة العربية",
+         "lessons": [
+          "إرادة التغيير",
+          "أبو الريحان البيروني",
+          "القدس مدينة عربية إسلامية",
+          "العلم في الإسلام",
+          "قيم إنسانية"
+         ]
+        },
+        {
+         "name": "الأدب والنصوص: الشعر ومدارسه",
+         "lessons": [
+          "مدرسة الإحياء والبعث وجيل التطوير",
+          "أحمد شوقي",
+          "غربة وحنين - لأحمد شوقي",
+          "المدارس الرومانتيكية في الشعر العربي",
+          "الاتجاه الوجداني",
+          "المساء - لخليل مطران",
+          "مدرسة الديوان",
+          "في رثاء مي - للعقاد",
+          "مدرسة أبولو",
+          "أهواك يا وطني - محمود حسن إسماعيل",
+          "مدرسة المهاجر",
+          "من أنت يا نفسي - ميخائيل نعيمة",
+          "الواقعية والشعر الجديد",
+          "المدرسة الجديدة",
+          "النسور - لمحمد إبراهيم أبو سنة"
+         ]
+        },
+        {
+         "name": "الأدب والنصوص: النثر وفنونه",
+         "lessons": [
+          "المقال",
+          "التكافل الاجتماعي في الإسلام - أحمد حسن الزيات",
+          "الرواية",
+          "القصة القصيرة",
+          "الكنيسة نورت - إبراهيم أصلان",
+          "المسرحية"
+         ]
+        },
+        {
+         "name": "البلاغة: مفاهيم نقدية",
+         "lessons": [
+          "التجربة الشعرية",
+          "الوحدة الفنية"
+         ]
+        },
+        {
+         "name": "التدريبات اللغوية",
+         "lessons": [
+          "الوحدة الأولى: النطق والإملاء",
+          "الوحدة الثانية: الأبنية",
+          "الوحدة الثالثة: النواسخ",
+          "الوحدة الرابعة: إعراب الاسم",
+          "الوحدة الخامسة: إعراب الفعل",
+          "الوحدة السادسة: الأدوات",
+          "الوحدة السابعة: الممنوع من الصرف",
+          "تدريبات عامة"
+         ]
+        }
+       ]
+      },
+      {
+       "subject": {
+        "name_ar": "اللغة الأجنبية الأولى (الإنجليزية)",
+        "name_en": "First foreign language (English)"
+       },
+       "book": {
+        "title_ar": "اللغة الانجليزية (New Hello)",
+        "title_en": "English - New Hello (Student Book, Term 1)",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/English_language_Sec3_tr1.pdf",
+        "school_year": "2026-2027"
+       },
+       "status": "confirmed",
+       "same_as": "3elmi-3oloom/اللغة الإنجليزية",
+       "units": [
+        {
+         "name": "Unit 1 - Inside the World of Care",
+         "lessons": []
+        },
+        {
+         "name": "Unit 2 - The Power of Machines",
+         "lessons": []
+        },
+        {
+         "name": "Unit 3 - Protect Nature, Protect Future",
+         "lessons": []
+        },
+        {
+         "name": "Review 1",
+         "lessons": []
+        },
+        {
+         "name": "Unit 4 - Marine Life",
+         "lessons": []
+        },
+        {
+         "name": "Unit 5 - From Muscles to Mindset",
+         "lessons": []
+        },
+        {
+         "name": "Unit 6 - Let's Hang Out!",
+         "lessons": []
+        },
+        {
+         "name": "Review 2",
+         "lessons": []
+        }
+       ],
+       "variants": [
+        {
+         "language": "French - Première langue (كتاب الطالب: Champion 3, CLE International)",
+         "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Premiere_langue_francaise_SB_Sec3.pdf",
+         "status": "confirmed",
+         "source": "ocr-vision",
+         "index_pdf_page": "130-131",
+         "units": [
+          {
+           "name": "Leçon 1 (ص4)",
+           "lessons": [
+            "Une nouvelle créatrice",
+            "Curriculum vitae"
+           ]
+          },
+          {
+           "name": "Leçon 2 (ص8)",
+           "lessons": [
+            "Apprendre une langue étrangère",
+            "Quel type d'étudiant(e) êtes-vous ?"
+           ]
+          },
+          {
+           "name": "Leçon 3 (ص12)",
+           "lessons": [
+            "Suppositions",
+            "Donner votre avis"
+           ]
+          },
+          {
+           "name": "Leçon 4 (ص16)",
+           "lessons": [
+            "Quelle époque !",
+            "Le gymnase de Nancy"
+           ]
+          },
+          {
+           "name": "Leçon 5 (ص20)",
+           "lessons": [
+            "La ligne des Cévennes",
+            "La protection d'un site naturel"
+           ]
+          },
+          {
+           "name": "Leçon 6 (ص24)",
+           "lessons": [
+            "La protection des animaux sauvages",
+            "Après la tempête"
+           ]
+          },
+          {
+           "name": "Bilan 1 (ص28)",
+           "lessons": []
+          },
+          {
+           "name": "Leçon 7 (ص30)",
+           "lessons": [
+            "Les grands événements",
+            "La découverte"
+           ]
+          },
+          {
+           "name": "Leçon 8 (ص34)",
+           "lessons": [
+            "Coup de cœur",
+            "Le jean"
+           ]
+          },
+          {
+           "name": "Leçon 9 (ص38)",
+           "lessons": [
+            "L'entreprise en difficulté",
+            "Ces innovations, aux conséquences imprévisibles"
+           ]
+          },
+          {
+           "name": "Leçon 10 (ص42)",
+           "lessons": [
+            "Accidents de la route",
+            "Journée sans achats"
+           ]
+          },
+          {
+           "name": "Leçon 11 (ص46)",
+           "lessons": [
+            "Dépenses des Français",
+            "Différents types de lettres"
+           ]
+          },
+          {
+           "name": "Leçon 12 (ص50)",
+           "lessons": [
+            "Opinions",
+            "Un objet témoin de votre époque"
+           ]
+          },
+          {
+           "name": "Bilan 2 (ص54)",
+           "lessons": []
+          },
+          {
+           "name": "Leçon 13 (ص56)",
+           "lessons": [
+            "Un chercheur",
+            "Une vie pour la science"
+           ]
+          },
+          {
+           "name": "Leçon 14 (ص60)",
+           "lessons": [
+            "Ecoles, écoles",
+            "La parole est aux parents"
+           ]
+          },
+          {
+           "name": "Leçon 15 (ص64)",
+           "lessons": [
+            "Projets",
+            "Pour une meilleure qualité de vie dans votre quartier"
+           ]
+          },
+          {
+           "name": "Leçon 16 (ص68)",
+           "lessons": [
+            "La terre se réchauffe",
+            "Effets du réchauffement de la planète"
+           ]
+          },
+          {
+           "name": "Leçon 17 (ص72)",
+           "lessons": [
+            "Deux femmes, deux générations",
+            "Paroles de parents et de jeunes"
+           ]
+          },
+          {
+           "name": "Leçon 18 (ص76)",
+           "lessons": [
+            "Un petit service",
+            "Les maladresses de Valentine"
+           ]
+          },
+          {
+           "name": "Bilan 3 (ص80)",
+           "lessons": []
+          }
+         ],
+         "units_note_ar": "جدول المحتويات (Tableau des contenus) فى آخر الكتاب، صفحتى PDF 130-131. 18 درسًا (leçons) و3 امتحانات مرحلية (Bilans)، كل درس بعملين (مستندان)."
+        },
+        {
+         "language": "French - Première langue (كراسة التدريبات: Champion 3 Cahier d'exercices)",
+         "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Premiere_langue_francaise_WB_Sec3.pdf",
+         "status": "confirmed",
+         "source": "ocr-vision",
+         "index_pdf_page": "4-6",
+         "units": [
+          {
+           "name": "تمارين موازية لدروس كتاب الطالب (Leçons 1-18)",
+           "lessons": [
+            "Une nouvelle créatrice",
+            "Apprendre une langue étrangère",
+            "Suppositions",
+            "Quelle époque !",
+            "La ligne des Cévennes",
+            "La protection des animaux sauvages",
+            "Les grands événements",
+            "Coup de cœur",
+            "L'entreprise en difficulté",
+            "Accidents de la route",
+            "Dépenses des Français",
+            "Opinions",
+            "Un chercheur",
+            "Ecoles, écoles",
+            "Projets",
+            "La terre se réchauffe",
+            "Deux femmes, deux générations",
+            "Un petit service"
+           ]
+          }
+         ],
+         "units_note_ar": "81 صفحة. كل درس يبدأ بصفحة تمارين تحمل نفس عنوان درس كتاب الطالب، وتشمل Production écrite ومفردات. الكتاب لا يطبع صفحة محتويات؛ تحققت من الصفحات 4-6 ومن تطابق عناوين الدروس."
+        },
+        {
+         "language": "French - Première langue (القصة: Le Comte de Monte-Cristo)",
+         "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Premiere_langue_francaise_Story_Sec3.pdf",
+         "status": "confirmed",
+         "source": "ocr-vision",
+         "index_pdf_page": "2-5 و62-66",
+         "units": [
+          {
+           "name": "Première partie",
+           "lessons": []
+          },
+          {
+           "name": "Deuxième partie",
+           "lessons": []
+          },
+          {
+           "name": "Troisième partie",
+           "lessons": []
+          }
+         ],
+         "units_note_ar": "رواية الكونت دى مونت كريستو لألكسندر دوما بتبسيط CLE International (Lectures CLE / En français facile، 1100 كلمة، 66 صفحة). ثلاثة أجزاء، ثم Vocabulaire ص61 وأسئلة الفهم (Questions pour comprendre) ص63-64."
+        }
+       ]
+      },
+      {
+       "subject": {
+        "name_ar": "التاريخ",
+        "name_en": "History"
+       },
+       "book": {
+        "title_ar": "تاريخ مصر والعرب الحديث والمعاصر",
+        "title_en": "History of Modern and Contemporary Egypt and the Arabs",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/History_Sec3.pdf",
+        "school_year": "2026-2027"
+       },
+       "status": "confirmed",
+       "units": [
+        {
+         "name": "الفصل الأول: الحملة الفرنسية على مصر والشام",
+         "lessons": []
+        },
+        {
+         "name": "الفصل الثاني: بناء الدولة الحديثة في مصر",
+         "lessons": []
+        },
+        {
+         "name": "الفصل الثالث: مصر منذ الثورة العربية حتى الحرب العالمية الأولى",
+         "lessons": []
+        },
+        {
+         "name": "الفصل الرابع: مصر بعد الحرب العالمية الأولى",
+         "lessons": []
+        },
+        {
+         "name": "الفصل الخامس: التوسع الاستعماري في البلاد العربية قبل الحرب العالمية الأولى حتى الاستقلال",
+         "lessons": []
+        },
+        {
+         "name": "الفصل السادس: التوسع الاستعماري في البلاد العربية بعد الحرب العالمية الأولى وحتى الاستقلال العثماني تحت الحكم",
+         "lessons": []
+        },
+        {
+         "name": "الفصل السابع: مصر وقضايا العالم العربي المعاصر",
+         "lessons": []
+        },
+        {
+         "name": "الفصل الثامن: ثورة 25 يناير 2011م و30 يونيو 2013م",
+         "lessons": []
+        }
+       ],
+       "units_note_ar": "فهرس الكتاب يسرد الفصول الثمانية فقط. عنوان الفصل السادس مطبوع على سطرين في الفهرس، وقد نُقل كما ظهر."
+      },
+      {
+       "subject": {
+        "name_ar": "الجغرافيا السياسية",
+        "name_en": "Political geography"
+       },
+       "book": {
+        "title_ar": "الجغرافيا السياسية - كتاب الطالب",
+        "title_en": "Political Geography - Student Book",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Geography_Sec3.pdf",
+        "school_year": "2026-2027"
+       },
+       "status": "confirmed",
+       "units": [
+        {
+         "name": "الدرس التمهيدي: مدخل لدراسة الجغرافيا السياسية",
+         "lessons": []
+        },
+        {
+         "name": "الوحدة الأولى: الدولة في الجغرافيا السياسية",
+         "lessons": [
+          "الدرس الأول: الدولة (تعريفها وأنواعها)",
+          "الدرس الثاني: المقومات الطبيعية لقوة الدولة",
+          "الدرس الثالث: المقومات البشرية لقوة الدولة",
+          "الدرس الرابع: النظام السياسي والانتخابي بالدولة"
+         ]
+        },
+        {
+         "name": "الوحدة الثانية: المشكلات السياسية",
+         "lessons": [
+          "الدرس الأول: الحدود السياسية (مفهومها وأهميتها ووظائفها)",
+          "الدرس الثاني: أنواع الحدود السياسية",
+          "الدرس الثالث: تطور خريطة العالم السياسية والمشكلات المرتبطة بها",
+          "الدرس الرابع: مشكلات اقتصادية ذات بعد سياسي",
+          "الدرس الخامس: مشكلات اجتماعية ذات بعد سياسي"
+         ]
+        },
+        {
+         "name": "الوحدة الثالثة: التكتلات الاقتصادية والأحلاف العسكرية",
+         "lessons": [
+          "الدرس الأول: التكتلات الاقتصادية",
+          "الدرس الثاني: الأحلاف العسكرية"
+         ]
+        },
+        {
+         "name": "الوحدة الرابعة: العلاقات الدولية والنظام الدولي الجديد",
+         "lessons": [
+          "الدرس الأول: ماهية العلاقات الدولية",
+          "الدرس الثاني: النظام العالمي الجديد"
+         ]
+        }
+       ]
+      },
+      {
+       "subject": {
+        "name_ar": "الإحصاء",
+        "name_en": "Statistics"
+       },
+       "book": {
+        "title_ar": "الإحصاء - كتاب الطالب",
+        "title_en": "Statistics - Student Book",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Statistics_Arabic_Sec3.pdf",
+        "school_year": "2026-2027"
+       },
+       "status": "confirmed",
+       "units": [
+        {
+         "name": "الوحدة الأولى: الارتباط والانحدار",
+         "lessons": [
+          "1-1 الارتباط",
+          "2-1 الانحدار"
+         ]
+        },
+        {
+         "name": "الوحدة الثانية: مقاييس متقدمة في الإحصاء",
+         "lessons": [
+          "1-2 عرض وتمثيل البيانات باستخدام طريقة «الساق والأوراق»",
+          "2-2 الرباعيات وتمثيلها بيانيًا",
+          "3-2 نصف المدى الربيعي"
+         ]
+        },
+        {
+         "name": "الوحدة الثالثة: الاحتمال",
+         "lessons": [
+          "1-3 حساب الاحتمال",
+          "2-3 الاحتمال الشرطي",
+          "3-3 الأحداث المستقلة"
+         ]
+        },
+        {
+         "name": "الوحدة الرابعة: المتغيرات العشوائية والتوزيعات الاحتمالية",
+         "lessons": [
+          "1-4 المتغير العشوائي المتقطع",
+          "2-4 التوقع (المتوسط) والتباين للمتغير العشوائي المتقطع",
+          "3-4 التوزيع الهندسي وتوزيع ذي الحدين",
+          "4-4 دالة كثافة الاحتمال للمتغير العشوائي المتصل"
+         ]
+        },
+        {
+         "name": "الوحدة الخامسة: التوزيع الطبيعي",
+         "lessons": [
+          "1-5 التوزيع الطبيعي",
+          "2-5 بعض التطبيقات العملية للتوزيع الطبيعي",
+          "3-5 التقدير الإحصائي وفترات الثقة"
+         ]
+        }
+       ]
+      },
+      {
+       "subject": {
+        "name_ar": "التربية الدينية الإسلامية",
+        "name_en": "Islamic religious education"
+       },
+       "book": {
+        "title_ar": "التربية الدينية الإسلامية - كتاب الطالب",
+        "title_en": "Islamic Religious Education - Student Book",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Islamic_religion_Sec3.pdf",
+        "school_year": "2026-2027"
+       },
+       "status": "confirmed",
+       "same_as": "3elmi-3oloom/التربية الدينية الإسلامية",
+       "units": [
+        {
+         "name": "الوحدة الأولى: دروس وعبر",
+         "lessons": [
+          "الدرس الأول: من وصايا لقمان الحكيم - سورة لقمان (تلاوة وحفظ وتفسير)",
+          "الدرس الثاني: الدعوة إلى الله",
+          "الدرس الثالث: دروس من غزوات الرسول"
+         ]
+        },
+        {
+         "name": "الوحدة الثانية: الإسلام والتنوع",
+         "lessons": [
+          "الدرس الأول: من السنن الكونية",
+          "الدرس الثاني: فضل الصلاة",
+          "الدرس الثالث: الملائكة وجوهر الإيمان"
+         ]
+        },
+        {
+         "name": "الوحدة الثالثة: التسامح في الإسلام",
+         "lessons": [
+          "الدرس الأول: جزاء الابتلاء",
+          "الدرس الثاني: الإسلام وقبول الآخر",
+          "الدرس الثالث: الإمام البخاري"
+         ]
+        },
+        {
+         "name": "الوحدة الرابعة: منزلة العقل في الإسلام",
+         "lessons": [
+          "الدرس الأول: الإسلام وعالم الغيب",
+          "الدرس الثاني: أساليب الرسول في الدعوة",
+          "الدرس الثالث: الإسلام وتحرير العقل"
+         ]
+        },
+        {
+         "name": "الوحدة الخامسة: التكافل في الإسلام",
+         "lessons": [
+          "الدرس الأول: الإسلام وفقه التكافل",
+          "الدرس الثاني: التكافل في الميراث",
+          "الدرس الثالث: سماحة الإسلام في احتساب الزكاة"
+         ]
+        },
+        {
+         "name": "الوحدة السادسة: الإسلام واللغة",
+         "lessons": [
+          "الدرس الأول: سورة النور - آداب وأحكام (تلاوة وحفظ وتفسير)",
+          "الدرس الثاني: من قصص الأنبياء في تحقيق العفة",
+          "الدرس الثالث: صيانة الأعراض في الإسلام"
+         ]
+        }
+       ]
+      },
+      {
+       "subject": {
+        "name_ar": "التربية الدينية المسيحية",
+        "name_en": "Christian religious education"
+       },
+       "book": {
+        "title_ar": "التربية الدينية المسيحية - كتاب الطالب",
+        "title_en": "Christian Religious Education - Student Book",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Christian_religion_Sec3.pdf",
+        "school_year": "2026-2027"
+       },
+       "status": "confirmed",
+       "units": [
+        {
+         "name": "الوحدة الأولى: العقيدة (ص1-34)",
+         "lessons": [
+          "الأعمال الإلهية للسيد المسيح له المجد",
+          "الصليب فى المسيحية",
+          "المجىء الثانى للسيد المسيح"
+         ]
+        },
+        {
+         "name": "الوحدة الثانية: العبادة (ص35-60)",
+         "lessons": [
+          "فاعلية الكتاب المقدس وعلاقتك به",
+          "معالم الطريق الروحى (الخلوة الروحية)",
+          "محفوظات"
+         ]
+        },
+        {
+         "name": "الوحدة الثالثة: بعض القضايا المعاصرة من منظور مسيحى (ص61-82)",
+         "lessons": [
+          "قضية الإلحاد",
+          "قضية الإدمان"
+         ]
+        },
+        {
+         "name": "الوحدة الرابعة: تاريخ الكنيسة (ص83-100)",
+         "lessons": [
+          "الكنائس والأديرة الأثرية فى مصر",
+          "العمل المسكونى ومجالس الكنائس"
+         ]
+        },
+        {
+         "name": "الوحدة الخامسة: القيم والعلاقات الإنسانية (ص101-133)",
+         "lessons": [
+          "مفهوم حياة الطهارة وأهميتها",
+          "النجاح رحلة وليس مرحلة",
+          "الزواج المسيحى"
+         ]
+        }
+       ],
+       "source": "ocr-vision",
+       "index_pdf_page": "6",
+       "units_note_ar": "الفهرس على صفحة PDF 6 (ص5). بعده الاختبارات العامة ص134-136."
+      },
+      {
+       "subject": {
+        "name_ar": "اللغة الأجنبية الثانية",
+        "name_en": "Second foreign language"
+       },
+       "book": {
+        "title_ar": "كتب اللغة الأجنبية الثانية",
+        "title_en": "Second foreign language books",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Une_deuxieme_langue_francaise_Sec3.pdf",
+        "school_year": "2026-2027"
+       },
+       "status": "confirmed",
+       "same_as": "3elmi-3oloom/اللغة الأجنبية الثانية",
+       "units": [
+        {
+         "name": "الفرنسية كلغة ثانية - Unité 1: Le Club des sportifs",
+         "lessons": [
+          "Leçon 1 - Dire quel sport on fait",
+          "Leçon 2 - Exprimer la possession",
+          "Leçon 3 - Proposer, accepter ou refuser des activités"
+         ]
+        },
+        {
+         "name": "الفرنسية كلغة ثانية - Unité 2: Le Club des gourmands",
+         "lessons": [
+          "Leçon 1 - Parler des aliments et des boissons",
+          "Leçon 2 - Parler de quelque chose sans dire son nom",
+          "Leçon 3 - Exprimer des quantités"
+         ]
+        },
+        {
+         "name": "الفرنسية كلغة ثانية - Unité 3: Le Club des explorateurs",
+         "lessons": [
+          "Leçon 1 - Dire ce qu'on sait faire",
+          "Leçon 2 - Demander et donner une explication",
+          "Leçon 3 - Raconter au passé"
+         ]
+        },
+        {
+         "name": "الفرنسية كلغة ثانية - Unité 4: Le Club des voyageurs",
+         "lessons": [
+          "Leçon 1 - Parler des moyens de transport",
+          "Leçon 2 - Dire où on est / où on va",
+          "Leçon 3 - Exprimer la douleur physique, des sensations"
+         ]
+        }
+       ]
+      },
+      {
+       "subject": {
+        "name_ar": "التربية الوطنية",
+        "name_en": "National education"
+       },
+       "book": {
+        "title_ar": "التربية الوطنية - كتاب الطالب",
+        "title_en": "National Education - Student Book",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/National_Education_Sec3_tr1.pdf",
+        "school_year": "2026-2027"
+       },
+       "status": "confirmed",
+       "same_as": "3elmi-3oloom/التربية الوطنية",
+       "units": [
+        {
+         "name": "الفصل الأول: القانون والدستور",
+         "lessons": [
+          "أولًا: الأخلاق",
+          "ثانيًا: القانون",
+          "ثالثًا: العلاقة بين قواعد القانون ومبادئ الأخلاق وتعاليم الدين",
+          "رابعًا: الدستور",
+          "خامسًا: الدستور المصري 2014م",
+          "سادسًا: المحكمة الدستورية العليا",
+          "سابعًا: أهمية الدستور والقانون"
+         ]
+        },
+        {
+         "name": "الفصل الثاني: الديمقراطية",
+         "lessons": [
+          "أولًا: الديمقراطية وعلاقتها بالمفاهيم الأخرى",
+          "ثانيًا: نشأة وتطور مفهوم الديمقراطية",
+          "ثالثًا: خصائص الديمقراطية",
+          "رابعًا: أهمية الديمقراطية",
+          "خامسًا: مقومات الديمقراطية",
+          "سادسًا: صور الديمقراطية",
+          "سابعًا: تحديات تحقيق الديمقراطية"
+         ]
+        },
+        {
+         "name": "الفصل الثالث: الأحزاب السياسية",
+         "lessons": [
+          "أولًا: مفهوم الحزب السياسي",
+          "ثانيًا: شروط تأسيس الحزب السياسي",
+          "ثالثًا: خصائص الأحزاب السياسية",
+          "رابعًا: مبادئ الأحزاب السياسية في مصر",
+          "خامسًا: أهداف الأحزاب السياسية",
+          "سادسًا: وظائف الأحزاب السياسية",
+          "سابعًا: الأحزاب السياسية في مصر (نشأتها وتطورها)"
+         ]
+        },
+        {
+         "name": "الفصل الرابع: المشاركة السياسية",
+         "lessons": [
+          "أولًا: مفهوم المشاركة السياسية",
+          "ثانيًا: خصائص المشاركة السياسية",
+          "ثالثًا: صور المشاركة السياسية",
+          "رابعًا: دوافع المشاركة السياسية",
+          "خامسًا: متطلبات المشاركة السياسية",
+          "سادسًا: آليات تفعيل المشاركة السياسية",
+          "سابعًا: الدستور والمشاركة السياسية",
+          "ثامنًا: واقع المشاركة السياسية في المجتمع المصري",
+          "تاسعًا: العملية الانتخابية",
+          "عاشرًا: أنظمة الانتخابات",
+          "الحادي عشر: الثورات نموذج للمشاركة السياسية (دراسة تحليلية)"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "also_published_but_not_in_2026_2027_exam_list": [
+    {
+     "subject_ar": "تكنولوجيا المعلومات والاتصالات",
+     "book_url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/ICT_AR_Sec3.pdf",
+     "status": "confirmed",
+     "units": [
+      {
+       "name": "الوحدة الأولى: مشروع إنتاج برمجية لتحويل عدد بين النظم العددية",
+       "lessons": [
+        "الموضوع الأول: النظم العددية Numerical Systems",
+        "الموضوع الثاني: إجراءات تنفيذ مشروع تحويل عدد بين النظم العددية باستخدام VB.NET",
+        "الموضوع الثالث: إنتاج مشروع تحويل عدد بين النظم العددية باستخدام لغة PHP"
+       ]
+      },
+      {
+       "name": "الوحدة الثانية: البوابات المنطقية",
+       "lessons": []
+      }
+     ],
+     "note_ar": "الكتاب منشور في مكتبة 2026-2027 لكن مادة تكنولوجيا المعلومات غير مذكورة في مواد الصف الثالث الثانوي بالقرار الوزاري 234/2025، والفهرس الكامل لم يُقرأ بالكامل."
+    },
+    {
+     "subject_ar": "علم النفس والاجتماع",
+     "book_url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Psychology_Sociology_Sec3.pdf",
+     "status": "confirmed",
+     "units": [
+      {
+       "name": "الوحدة الأولى: الذكاء والتعلم",
+       "lessons": []
+      },
+      {
+       "name": "الوحدة الثانية: النمو الإنساني",
+       "lessons": []
+      },
+      {
+       "name": "الوحدة الثالثة: الشخصية وأساليب التوافق النفسي والاجتماعي",
+       "lessons": []
+      },
+      {
+       "name": "الوحدة الأولى: نظرية علم الاجتماع والعمليات الاجتماعية",
+       "lessons": []
+      },
+      {
+       "name": "الوحدة الثانية: علم الاجتماع وقضايا التنمية",
+       "lessons": []
+      },
+      {
+       "name": "الوحدة الثالثة: علم الاجتماع وبعض القضايا المجتمعية",
+       "lessons": []
+      }
+     ],
+     "note_ar": "الكتاب منشور في المكتبة لكن علم النفس والاجتماع ليس من مواد الصف الثالث الثانوي في القرار الوزاري 234/2025 (المادة مقررة على الصف الثاني الثانوي أدبي). نسخة الكتاب مطبوعة 2020-2021."
+    }
+   ]
+  },
+  {
+   "system": "baccalaureate",
+   "name_ar": "البكالوريا المصرية",
+   "name_en": "Egyptian Baccalaureate",
+   "status": "confirmed_absence_2026_2027",
+   "structure_finding_ar": "لم يوجد منهج بكالوريا للصف الثالث الثانوي في 2026-2027. القرار الوزاري 234 لسنة 2025 (الصادر 17/9/2025) ينص على تدريس مواد الصف الأول الثانوي (العام - بكالوريا) والصف الثاني الثانوي العام من 2025-2026، أي أن طلاب البكالوريا في 2026-2027 هم في الصف الثاني الثانوي، وليس الثالث. ومكتبة الكتب الإلكترونية 2026-2027 (studentbooks.moe.gov.eg/books/) لا تحتوي أي قسم للبكالوريا: أقسامها رياض الأطفال والابتدائي والإعدادي والثانوي العام والمحتوى التفاعلي، وقسم الثانوي العام يحمل صفوفًا ثلاثة كلها باسم «الثانوي العام» فقط، وملف بياناته (books.json) لا يحمل أي مرحلة أو صف للبكالوريا. لذلك لا توجد مواد أو دروس بكالوريا للصف الثالث لاستخراجها هذا العام.",
+   "evidence_urls": [
+    "https://moe.gov.eg/ar/what-s-on/news/17-9-25-1/",
+    "https://studentbooks.moe.gov.eg/books/",
+    "https://studentbooks.moe.gov.eg/books/Books-sec/books.json"
+   ],
+   "tracks": []
+  }
+ ],
+ "coverage": {
+  "books_listed_for_grade3_term1": 38,
+  "subjects_confirmed_with_units": 16,
+  "subjects_unconfirmed": [],
+  "total_units": 143,
+  "total_lessons": 373,
+  "per_subject": {
+   "اللغة العربية": {
+    "units": 5,
+    "lessons": 36
+   },
+   "اللغة العربية - القصة (الأيام لطه حسين)": {
+    "units": 3,
+    "lessons": 26
+   },
+   "اللغة العربية - القواعد الأساسية للنحو والصرف": {
+    "units": 12,
+    "lessons": 64
+   },
+   "اللغة الأجنبية الأولى (الإنجليزية)": {
+    "units": 33,
+    "lessons": 54
+   },
+   "الأحياء": {
+    "units": 7,
+    "lessons": 0
+   },
+   "الكيمياء": {
+    "units": 5,
+    "lessons": 0
+   },
+   "الفيزياء": {
+    "units": 2,
+    "lessons": 8
+   },
+   "التربية الدينية الإسلامية": {
+    "units": 6,
+    "lessons": 18
+   },
+   "التربية الدينية المسيحية": {
+    "units": 5,
+    "lessons": 13
+   },
+   "اللغة الأجنبية الثانية": {
+    "units": 30,
+    "lessons": 59
+   },
+   "التربية الوطنية": {
+    "units": 4,
+    "lessons": 32
+   },
+   "الرياضيات البحتة": {
+    "units": 7,
+    "lessons": 23
+   },
+   "الرياضيات التطبيقية": {
+    "units": 6,
+    "lessons": 12
+   },
+   "التاريخ": {
+    "units": 8,
+    "lessons": 0
+   },
+   "الجغرافيا السياسية": {
+    "units": 5,
+    "lessons": 13
+   },
+   "الإحصاء": {
+    "units": 5,
+    "lessons": 15
+   }
+  },
+  "method_ar": "كل الوحدات والدروس مقروءة من صفحة المحتويات داخل كتاب الوزارة نفسه (PDF من المكتبة الإلكترونية 2026-2027). الكتب المصورة بدون طبقة نصية قُرئت صفحة بصورة (OCR بصرى) والبيانات تحمل source=ocr-vision ورقم صفحة PDF.",
+  "baccalaureate": "لا منهج للصف الثالث الثانوي فى نظام البكالوريا فى 2026-2027: القرار 234/2025 بدأ تطبيقه على الصف الأول 2025-2026، فطلاب البكالوريا فى 2026-2027 فى الصف الثانى، والمكتبة لا تضم قسم بكالوريا للصف الثالث."
+ }
+}

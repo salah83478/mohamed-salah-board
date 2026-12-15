@@ -1,0 +1,398 @@
+@font-face{font-family:"Lawha Hand";src:url("fonts/aref-ruqaa-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Lawha Rounded";src:url("fonts/marhey-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Lawha UI";src:url("fonts/cairo-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Lawha UI";src:url("fonts/cairo-600.woff2") format("woff2");font-weight:600;font-display:swap}
+/* لوحة — whiteboard styles */
+:root{
+  --ink:#1d2230;
+  --muted:#7b8296;
+  --line:#d9dce4;
+  --paper:#ffffff;
+  --tool:#191d2b;
+  --tool-fg:#ffffff;
+  --tool-soft:#2a3042;
+  --accent:#2f6fde;
+  --font:"Lawha UI","SF Arabic","Geeza Pro","Segoe UI","Noto Naskh Arabic",Tahoma,system-ui,-apple-system,sans-serif;
+  --hand:"Lawha Hand","Lawha Rounded","Noto Naskh Arabic",Tahoma,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;overflow:hidden;background:var(--paper);color:var(--ink);
+  font-family:var(--font);
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior:none;
+}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+/* ---------- canvas ---------- */
+#viewport{
+  position:fixed;inset:0;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  background-color:var(--paper);
+  background-image:radial-gradient(#e4e7ee 1px, transparent 1.2px);
+  background-size:24px 24px;
+  background-position:0 0;
+  touch-action:none;
+  cursor:default;
+}
+#viewport.tool-pen,#viewport.tool-high,#viewport.tool-eraser{cursor:crosshair}
+#viewport.panning{cursor:grabbing}
+#world{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;will-change:transform;isolation:isolate}
+.layer{
+  position:absolute;left:-40000px;top:-40000px;width:80000px;height:80000px;
+  overflow:visible;pointer-events:none;
+}
+#wires{pointer-events:none}
+.wire{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.wire-hit{fill:none;stroke:transparent;stroke-width:18;pointer-events:stroke;cursor:pointer}
+.wire.sel{filter:drop-shadow(0 0 3px rgba(47,111,222,.55))}
+
+/* ---------- nodes ---------- */
+#nodes{position:absolute;left:0;top:0;width:0;height:0}
+.node{
+  position:absolute;
+  border:1.5px solid var(--line);
+  border-radius:14px;
+  background:#fff;
+  box-shadow:0 1px 2px rgba(16,24,40,.05);
+  padding:14px 16px;
+  min-width:80px;
+  transition:box-shadow .12s ease, border-color .12s ease;
+  cursor:grab;
+}
+.node:hover{border-color:#c3c9d6}
+.node.sel{border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,111,222,.12),0 1px 2px rgba(16,24,40,.05)}
+.node.dragging{cursor:grabbing;box-shadow:0 10px 26px rgba(16,24,40,.14)}
+.node.editing{cursor:text;border-color:var(--accent)}
+.node-text{
+  user-select:none;-webkit-user-select:none;
+  font-size:17px;line-height:1.45;letter-spacing:0;
+  white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;
+  outline:none;min-height:1.45em;
+  unicode-bidi:plaintext;
+}
+.node.editing .node-text{cursor:text;user-select:text;-webkit-user-select:text}
+.node-text:empty::before{content:attr(data-ph);color:#b6bcc9}
+.handle{
+  position:absolute;width:11px;height:11px;background:#fff;border:1.5px solid var(--accent);
+  border-radius:3px;display:none;
+}
+.node.sel .handle{display:block}
+.handle[data-h="nw"]{left:-6px;top:-6px;cursor:nwse-resize}
+.handle[data-h="ne"]{right:-6px;top:-6px;cursor:nesw-resize}
+.handle[data-h="sw"]{left:-6px;bottom:-6px;cursor:nesw-resize}
+.handle[data-h="se"]{right:-6px;bottom:-6px;cursor:nwse-resize}
+
+/* ---------- top buttons ---------- */
+#brand{
+  position:fixed;left:50%;top:15px;transform:translateX(-50%);
+  z-index:29;pointer-events:none;
+  font-size:12.5px;font-weight:600;letter-spacing:.35px;color:#a2a9b8;
+}
+#topbar{position:fixed;left:16px;top:16px;display:flex;gap:8px;z-index:30}
+.round{
+  width:38px;height:38px;border-radius:50%;background:var(--tool);color:var(--tool-fg);
+  display:grid;place-items:center;
+  box-shadow:0 6px 18px rgba(16,24,40,.18);
+  transition:transform .12s ease,opacity .12s ease,background .12s ease;
+}
+.round.ghost{background:rgba(25,29,43,.82)}
+.round:hover{transform:translateY(-1px)}
+.round:disabled{opacity:.32;cursor:default;transform:none}
+.round .ic{width:19px;height:19px}
+
+/* ---------- zoom ---------- */
+#zoombox{
+  position:fixed;right:16px;bottom:22px;z-index:30;
+  display:flex;align-items:center;gap:2px;
+  background:#fff;border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 6px 18px rgba(16,24,40,.1);padding:3px;
+}
+#zoombox button{
+  min-width:30px;height:28px;border-radius:9px;font-size:13px;color:#3c4356;
+  font-variant-numeric:tabular-nums;padding:0 6px;
+}
+#zoombox button:hover{background:#f1f3f7}
+
+
+/* ---------- tutor: scene layer, caption, panel ---------- */
+#scene{position:absolute;left:0;top:0;width:0;height:0}
+/* the lesson canvas covers the board; it only takes touches while a lesson runs */
+#sceneCanvas{pointer-events:none}
+.sitem{
+  position:absolute;box-sizing:border-box;
+  border:1.5px solid var(--line);border-radius:14px;background:#fff;
+  padding:14px 16px;box-shadow:0 1px 2px rgba(16,24,40,.05);
+  transition:background .2s ease;
+}
+.sitem .stext{
+  font-family:var(--hand);
+  font-size:19px;line-height:1.6;white-space:pre-wrap;
+  overflow-wrap:anywhere;word-break:break-word;unicode-bidi:plaintext;
+  color:#141a26;
+}
+.sitem{border-color:#e2e5ec}
+.sitem .srule{
+  transform-origin:right center;transform:scaleX(0);
+  transition:none;
+}
+.sitem .srule{position:absolute;background:rgba(242,183,5,.34);border-radius:5px;pointer-events:none}
+
+#sceneCanvas{
+  position:fixed;inset:0;width:100vw;height:100vh;z-index:20;
+  display:block;background:#fff;
+}
+#sceneCanvas.hidden{display:none}
+#caption{
+  position:fixed;left:50%;bottom:96px;transform:translateX(-50%);
+  /* the bubble clears the toolbar and the zoom pill, and wraps narrower
+     instead of growing into them */
+  max-width:min(620px,74vw);z-index:45;
+  background:rgba(25,29,43,.93);color:#fff;
+  padding:10px 16px;border-radius:14px;
+  font-size:15px;line-height:1.55;
+  box-shadow:0 10px 26px rgba(16,24,40,.24);
+}
+#lesson{
+  position:fixed;right:16px;top:16px;width:322px;z-index:60;
+  background:#fff;border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 12px 34px rgba(16,24,40,.16);padding:14px;
+}
+#lesson-q{
+  width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;
+  font-family:inherit;font-size:14px;color:var(--ink);outline:none;
+}
+#lesson-q:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,111,222,.12)}
+.lesson-actions{display:flex;gap:6px;margin-top:9px}
+.lesson-actions button{
+  flex:1;padding:8px 6px;border-radius:10px;background:#f1f3f7;
+  font-size:13px;color:#3c4356;transition:background .12s ease;
+}
+.lesson-actions button:hover{background:#e7eaf1}
+#lesson-go{background:var(--accent);color:#fff}
+#lesson-go:hover{background:#2a63c8}
+#lesson-demo.hint{box-shadow:0 0 0 2px rgba(47,111,222,.35)}
+.lesson-status{font-size:12px;color:var(--muted);margin-top:9px;min-height:16px}
+.lesson-status.bad{color:#c92a2a}
+.lesson-status.ok{color:#2f9e44}
+@media (max-width:620px){
+  #lesson{right:8px;left:8px;width:auto;top:auto;bottom:132px}
+  #caption{bottom:122px;font-size:14px;max-width:82vw}
+}
+
+/* ---------- toolbar ---------- */
+#toolbar{
+  position:fixed;left:50%;bottom:22px;transform:translateX(-50%);
+  z-index:40;
+  display:flex;align-items:center;gap:4px;
+  background:var(--tool);color:var(--tool-fg);
+  padding:6px;border-radius:30px;
+  box-shadow:0 14px 34px rgba(16,24,40,.26),0 2px 6px rgba(16,24,40,.14);
+  max-width:calc(100vw - 24px);
+}
+#toolbar .divider{width:1px;height:22px;background:rgba(255,255,255,.14);margin:0 5px;flex:none}
+#toolbar .tool{
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#e9ecf5;
+  transition:background .12s ease,color .12s ease;flex:none;
+}
+#toolbar .tool:hover{background:rgba(255,255,255,.1)}
+#toolbar .tool.is-active{background:#fff;color:var(--tool)}
+#swatch{
+  width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:#fff;margin:0 4px 0 2px;padding:4px;
+  box-shadow:0 0 0 2px rgba(255,255,255,.22);
+}
+#swatch:hover{box-shadow:0 0 0 2px rgba(255,255,255,.45)}
+#swatch-dot{width:100%;height:100%;border-radius:50%;background:#1f2333;display:block}
+#btn-add{
+  display:flex;align-items:center;gap:7px;height:38px;padding:0 16px 0 13px;
+  border-radius:19px;background:var(--tool-soft);color:#fff;font-size:14px;font-weight:600;
+  white-space:nowrap;flex:none;
+}
+#btn-add:hover{background:#343b51}
+#btn-add .ic{width:17px;height:17px}
+
+/* ---------- popovers ---------- */
+.popover{
+  position:fixed;z-index:50;background:#fff;border:1px solid #e7e9ef;border-radius:16px;
+  box-shadow:0 18px 44px rgba(16,24,40,.18),0 2px 8px rgba(16,24,40,.08);
+  padding:12px;
+}
+.popover.hidden,.hidden{display:none !important}
+.pop-title{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.02em;margin:0 2px 8px}
+.swatches{display:flex;gap:7px;flex-wrap:wrap;max-width:262px}
+.sw{
+  width:24px;height:24px;border-radius:50%;border:1.5px solid rgba(16,24,40,.12);
+  padding:0;position:relative;
+}
+.sw:hover{transform:scale(1.08)}
+.sw.on{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--accent)}
+.swatches + .pop-title{margin-top:12px}
+.sizes{display:flex;gap:6px;justify-content:flex-start}
+.sizes button{width:46px;height:26px;border-radius:8px;display:grid;place-items:center;border:1.5px solid #e7e9ef}
+.sizes button i{display:block;width:26px;border-radius:3px;background:#1f2333}
+.sizes button.on{border-color:var(--accent);background:#f4f7ff}
+
+#nodebar{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:999px;transform:translate(-50%,-100%)}
+#nodebar .swatches{max-width:none}
+#nodebar .mini{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#c0392b;border:1.5px solid #f0e3e1}
+#nodebar .mini:hover{background:#fdf1ef}
+#nodebar .mini .ic{width:16px;height:16px}
+
+#helpcard{right:16px;top:66px;width:296px;font-size:13px;line-height:1.7}
+#helpcard ul{margin:0;padding-inline-start:16px;color:#3c4356}
+#helpcard li{margin-bottom:5px}
+#helpcard .help-foot{margin-top:10px;padding-top:10px;border-top:1px solid #eef0f4;display:flex;justify-content:flex-end}
+#helpcard .help-foot button{font-size:12px;font-weight:600;color:#c0392b;border:1.5px solid #f0e3e1;border-radius:9px;padding:6px 12px}
+#helpcard .help-foot button:hover{background:#fdf1ef}
+#helpcard kbd{background:#f2f4f8;border:1px solid #e2e5ec;border-radius:5px;padding:0 4px;font-size:11px;font-family:ui-monospace,Menlo,monospace}
+
+#toast{
+  position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:60;
+  background:#191d2b;color:#fff;font-size:13px;padding:9px 16px;border-radius:999px;
+  box-shadow:0 10px 26px rgba(16,24,40,.24);white-space:nowrap;
+}
+
+/* ---------- narrow screens ---------- */
+@media (max-width:620px){
+  #toolbar{gap:2px;padding:5px;bottom:16px}
+  #toolbar .tool{width:34px;height:34px}
+  #toolbar .tool .ic{width:18px;height:18px}
+  #swatch{width:36px;height:36px;margin:0 3px 0 1px}
+  #btn-add{padding:0 13px}
+  #btn-add span{display:none}
+  #zoombox{bottom:74px;right:12px}
+  #topbar{left:12px;top:12px;gap:6px}
+  #brand{font-size:11.5px;top:auto;bottom:78px;letter-spacing:.2px}
+  .round{width:34px;height:34px}
+  #helpcard{right:8px;left:8px;width:auto}
+}
+
+@media (max-width:430px){
+  #toolbar{gap:0;padding:4px}
+  #toolbar .tool{width:30px;height:30px}
+  #toolbar .tool .ic{width:17px;height:17px}
+  #swatch{width:32px;height:32px;margin:0 2px}
+  #toolbar .divider{margin:0 3px}
+  #btn-add{height:34px;padding:0 10px}
+  #btn-add .ic{width:15px;height:15px}
+}
+
+/* ---------- whole-lesson bar: which segment, pause, go back ---------- */
+#lesson-bar{
+  position:fixed;top:64px;left:50%;transform:translateX(-50%);
+  z-index:46;background:rgba(25,29,43,.94);color:#fff;
+  padding:8px 12px;border-radius:14px;font-size:13px;
+  box-shadow:0 8px 22px rgba(16,24,40,.22);min-width:250px;
+  max-width:min(560px,92vw);
+}
+#lesson-bar.hidden{display:none}
+#lesson-bar .lb-line{display:flex;gap:8px;align-items:baseline;justify-content:space-between}
+#lesson-part{font-weight:600;white-space:nowrap;opacity:.85}
+#lesson-part-title{opacity:.95;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lesson-bar .lb-actions{display:flex;gap:8px;margin-top:7px}
+#lesson-bar button{
+  flex:1;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:9px;
+  padding:6px 8px;font-size:12px;cursor:pointer
+}
+#lesson-bar button:hover{background:rgba(255,255,255,.24)}
+#lesson-bar button[disabled]{opacity:.45;cursor:default}
+@media (max-width:640px){
+  #lesson-bar{top:56px;font-size:12px}
+}
+
+/* ---------- curriculum sheet: system → track → subject → unit → lesson ---------- */
+.sheet{
+  position:fixed;inset:0;z-index:60;background:rgba(12,16,24,.42);
+  display:flex;align-items:flex-end;justify-content:center;
+}
+.sheet.hidden{display:none}
+.pk-card{
+  background:#fff;width:min(560px,100%);max-height:82vh;border-radius:18px 18px 0 0;
+  display:flex;flex-direction:column;overflow:hidden;
+  box-shadow:0 -12px 40px rgba(16,24,40,.22);
+  font-family:"Cairo","Tahoma",sans-serif;
+}
+@media (min-width:641px){
+  .pk-card{border-radius:18px;margin-bottom:24px;max-height:78vh}
+}
+.pk-head{display:flex;align-items:center;gap:10px;padding:12px 14px 8px;border-bottom:1px solid #eef1f6}
+.pk-crumb{flex:1;font-size:13px;color:#3c4356;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pk-ic{
+  width:34px;height:34px;border:0;border-radius:10px;background:#f1f4fa;color:#2b3242;
+  font-size:18px;line-height:1;cursor:pointer
+}
+.pk-ic:hover{background:#e6ebf5}
+.pk-note{padding:9px 14px;font-size:12px;color:#6b7280;line-height:1.6}
+.pk-note:empty{display:none}
+.pk-list{overflow:auto;padding:4px 10px 16px;-webkit-overflow-scrolling:touch}
+.pk-row{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;
+  width:100%;text-align:right;background:#fff;border:1px solid #e9edf4;border-radius:12px;
+  padding:11px 12px;margin:6px 0;font-size:14px;color:#141a26;cursor:pointer;
+  font-family:inherit
+}
+.pk-row:hover{border-color:#c9d6ee;background:#f8fbff}
+.pk-row.pk-off{opacity:.55;cursor:default;background:#fafbfd}
+.pk-t{font-weight:600}
+.pk-s{font-size:12px;color:#6b7280}
+.pk-tag{
+  margin-inline-start:auto;font-size:11px;color:#2f6fde;background:#eaf1fe;
+  border-radius:8px;padding:2px 8px;white-space:nowrap
+}
+.pk-row.pk-off .pk-tag{color:#8a6d3b;background:#fdf3e2}
+.pk-unit{
+  margin:14px 2px 4px;font-size:12px;font-weight:700;color:#8a93a6;letter-spacing:.2px
+}
+.pk-book{
+  display:block;margin:0 14px 14px;font-size:12px;color:#2f6fde;text-decoration:none;
+  border-top:1px solid #eef1f6;padding-top:10px
+}
+.pk-book.hidden{display:none}
+.pk-wait{padding:26px 12px;text-align:center;color:#8a93a6;font-size:13px}
+
+/* a stop or an error has to be visible on the board, not hidden in the closed panel */
+.lb-err{
+  margin-top:8px;font-size:12px;line-height:1.5;color:#ffe3e3;background:rgba(201,42,42,.35);
+  border-radius:9px;padding:6px 8px
+}
+.lb-err.hidden{display:none}
+
+/* the tap-to-play control: shown when iOS blocks playback, never skipped silently */
+#tap-play{
+  position:fixed;left:50%;bottom:210px;transform:translateX(-50%);
+  z-index:70;border:0;border-radius:999px;padding:12px 22px;
+  background:#1d2230;color:#fff;font-family:inherit;font-size:15px;font-weight:600;
+  box-shadow:0 12px 28px rgba(16,24,40,.3);
+}
+#tap-play.hidden{display:none}
+@media (max-width:560px){ #tap-play{bottom:196px} }
+
+/* a runtime failure shows a line, never silence */
+#app-error{
+  position:fixed;left:12px;right:12px;top:12px;z-index:120;
+  background:#e03131;color:#fff;border-radius:12px;padding:10px 14px;
+  font-size:13px;line-height:1.45;box-shadow:0 10px 24px rgba(16,24,40,.28);
+  display:none;
+}
+#app-error.show{display:block}
+
+/* a calm notice, not an error: WhatsApp is not delivering, and the app is the channel */
+#wa-banner{
+  position:fixed;left:0;right:0;top:0;z-index:200;
+  display:flex;align-items:flex-start;gap:10px;
+  background:#fff8e6;border-bottom:1px solid #f0e0b8;color:#4a3b12;
+  padding:10px 14px calc(10px + env(safe-area-inset-top,0px));
+  font-size:13.5px;line-height:1.5;
+  box-shadow:0 4px 14px rgba(16,24,40,.06);
+}
+#wa-banner .wa-t{flex:1}
+#wa-banner button{
+  flex:none;border:0;background:transparent;color:#8a7420;font-size:15px;
+  padding:2px 4px;line-height:1;
+}
+#wa-banner.hidden{display:none}
+body.has-wa-banner #topbar{top:calc(var(--wa-h,64px) + 8px)}

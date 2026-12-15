@@ -1,0 +1,4 @@
+server/cache/
+server/data/
+__pycache__/
+*.pyc
