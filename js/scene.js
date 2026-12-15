@@ -650,6 +650,30 @@
   function hideBar() { barEl.classList.add('hidden'); }
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
+  /* the voice, in lesson order, whenever each line lands */
+  const lineBuf = {};
+  let lineNext = 0, lineAt = 0;
+  function bufferLine(k, url) {
+    if (!url) return;
+    lineBuf[k] = url;
+    lineAt = performance.now();
+    flushLines();
+  }
+  function flushLines() {
+    while (lineBuf[lineNext]) {
+      const u = lineBuf[lineNext];
+      delete lineBuf[lineNext];
+      lineNext += 1;
+      playAudio(u);
+    }
+  }
+  /* a line that never arrives must not silence the rest of the lesson */
+  setInterval(function () {
+    if (performance.now() - lineAt < 12000) return;
+    const keys = Object.keys(lineBuf).map(Number).sort(function (a, b) { return a - b; });
+    if (keys.length && keys[0] > lineNext) { lineNext = keys[0]; lineAt = performance.now(); flushLines(); }
+  }, 3000);
+
   /* the tap paints the topic at once: a board is never blank while a model thinks.
      The first real box replaces it, so nothing is drawn twice. */
   function paintCover(text) {
@@ -695,6 +719,8 @@
     cv.classList.remove('hidden');
     cv.style.pointerEvents = 'auto';
     resetScene();
+    for (const k in lineBuf) delete lineBuf[k];
+    lineNext = 0; lineAt = performance.now();
     coverItem = null;
     segments = []; segNow = -1; paused = false; audioMap = {}; speechNow = -1; lastFail = '';
     deviceVoice = false;
@@ -791,9 +817,11 @@
       case 'AUDIO':
         if (ev.whole) { playAudio(ev.audioUrl); break; }   /* one track for the whole lesson */
         if (segments[segNow] && ev.audioUrl) segments[segNow].audio[ev.speechIndex] = ev.audioUrl;
-        /* the pen never waits for the voice: a line joins when it lands, or is skipped */
-        if (ev.speechIndex === speechNow) playAudio(ev.audioUrl);
-        else audioMap[ev.speechIndex] = ev.audioUrl;
+        /* a line arrives when the voice is ready, which is not always on its own beat.
+           The lines are buffered and spoken in lesson order, so a slow line delays the
+           voice but never scrambles it, and the pen never waits for it */
+        audioMap[ev.speechIndex] = ev.audioUrl;
+        bufferLine((ev.segmentIndex || 0) * 100 + (ev.speechIndex || 0), ev.audioUrl);
         break;
       case 'VOICE':
         deviceVoice = ev.voice === 'device';

@@ -270,6 +270,21 @@ def _probe_gemini():
     wav = os.path.join(CACHE, _key('probe', 'gemini-' + GEMINI_VOICE) + '.wav')
     if os.path.exists(wav) and os.path.getsize(wav) > 1024:
         return True
+    # a shipped sample only proves the voice exists, not that this pool can still
+    # speak: a spent pool used to cost the first lesson of every restart 40 seconds
+    # of failed gemini calls before the fallback. Speak one word for real instead.
+    if KEY_POOL and GEMINI_TTS:
+        t0 = time.time()
+        try:
+            url, secs = synth('اختبار', 'gemini')
+            if url and secs > 0:
+                _note('gemini', True, 'spoke one word', int((time.time() - t0) * 1000))
+                return True
+            _note('gemini', False, 'gemini returned no audio', int((time.time() - t0) * 1000))
+        except Exception as e:                       # noqa: BLE001 - the fallback decides
+            _note('gemini', False, 'gemini refused: %s' % str(e)[:120],
+                  int((time.time() - t0) * 1000))
+        return False
     seed = os.path.join(HERE, 'seed', 'gemini-' + GEMINI_VOICE + '.wav')
     if os.path.exists(seed) and os.path.getsize(seed) > 1024:
         _note('gemini', True, 'seeded sample %s (%d bytes), no quota spent' % (
