@@ -608,7 +608,7 @@ def _first_plan(lesson, on_slow=None, compact=False):
     started = time.time()
     for name, fn in racers:
         threading.Thread(target=take, args=(name, fn), daemon=True).start()
-    budget = 40 if compact else 48
+    budget = 40 if compact else 100     # a deep lesson is written slowly; nothing waits on it
     told = False
     while time.time() - started < budget:
         with lock:
