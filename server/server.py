@@ -337,28 +337,42 @@ class Handler(BaseHTTPRequestHandler):
                   return
               engine_ready.wait(timeout=30)
               engine = engine_box["engine"] or "none"
-              flat, index = [], []
-              for si, says in enumerate(all_says):
-                  for bi, t in enumerate(says):
-                      flat.append(t)
-                      index.append((si, bi))
               if engine == "none":
                   emit({"event": "VOICE_FAILED", "reason": "no_engine"})
                   return
-              try:
-                  url, secs, shares = tts.synth_lesson(flat, engine, tag=tag)
-              except Exception as e:                    # noqa: BLE001 - reported on the board
-                  self.log_message("lesson voice failed: %s", e)
-                  emit({"event": "VOICE_FAILED", "reason": str(e)[:200]})
-                  return
-              for (si, bi), share in zip(index, shares):
-                  voice_box["shares"][(si, bi)] = share
-              voice_box["url"] = url
-              voice_box["secs"] = secs
-              tts.lesson_cache_set(tag, segments, url, secs,
-                                   [(si, bi, voice_box["shares"][(si, bi)]) for (si, bi) in index])
-              emit({"event": "AUDIO", "audioUrl": url, "duration": round(secs, 2), "whole": True})
-              voice_box["announced"] = True
+              # a voice line at a time, a few at once: a whole lesson as ONE request
+              # takes minutes on the free engine, so the first line is what matters
+              # and it must reach the phone while the pen is still on that line
+              jobs = [(si, bi, (t or "").strip())
+                      for si, says in enumerate(all_says)
+                      for bi, t in enumerate(says) if (t or "").strip()]
+              jlock = threading.Lock()
+
+              def line_worker():
+                  while True:
+                      with jlock:
+                          if not jobs:
+                              return
+                          si, bi, text = jobs.pop(0)
+                      try:
+                          url, secs, _sh = tts.synth_lesson([text], engine,
+                                                           tag="line|%s|%s" % (engine, text))
+                      except Exception as e:                 # noqa: BLE001
+                          self.log_message("tts line failed: %s", e)
+                          continue
+                      with jlock:
+                          voice_box["shares"][(si, bi)] = secs
+                          if not voice_box["url"]:
+                              voice_box["url"] = url
+                              voice_box["secs"] = secs
+                      emit({"event": "AUDIO", "speechIndex": bi, "segmentIndex": si,
+                            "audioUrl": url, "duration": round(secs, 2)})
+
+              workers = [threading.Thread(target=line_worker, daemon=True) for _ in range(5)]
+              for th in workers:
+                  th.start()
+              for th in workers:
+                  th.join()
           except Exception as e:
             self.log_message("voice thread died: %s", e)
 
@@ -388,6 +402,13 @@ class Handler(BaseHTTPRequestHandler):
             for bi, beat in enumerate(beats):
                 beat_t0 = time.time()
                 say = (beat.get("say") or "").strip()
+                # give the voice a moment to arrive for THIS line, then draw anyway:
+                # a slow voice delays a line, never the board
+                waited = time.time()
+                while (time.time() - waited) < 5.0 and not voice_box["shares"].get((i, bi)):
+                    if voice_box["done"].is_set() and not voice_box["shares"].get((i, bi)):
+                        break
+                    time.sleep(0.1)
                 emit({"event": "SPEECH", "speechIndex": bi, "text": say})
                 # pace the pen to the voice when its length is known by now, else estimate;
                 # either way nothing here waits for synthesis
@@ -417,11 +438,7 @@ class Handler(BaseHTTPRequestHandler):
         # a lesson is silent if the track is still being made when the stream closes, so
         # the stream waits for the voice before it says DONE
         if not voice_box["done"].is_set():
-            voice_box["done"].wait(70)
-        if voice_box["url"] and not voice_box["announced"]:
-            emit({"event": "AUDIO", "audioUrl": voice_box["url"],
-                  "duration": round(float(voice_box["secs"]), 2), "whole": True})
-            voice_box["announced"] = True
+            voice_box["done"].wait(25)
         emit({"event": "DONE", "segments": len(segments),
               "seconds": round(time.time() - started, 2),
               "audio": bool(voice_box["url"]),

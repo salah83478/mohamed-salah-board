@@ -766,6 +766,7 @@
         break;
       case 'SEGMENT_START':
         segNow = ev.i - 1;
+        audioMap = {};   /* a line belongs to its own part: never let one fire in another */
         if (!segments[segNow]) segments[segNow] = { i: ev.i, title: ev.title, says: [], audio: [] };
         segments[segNow].title = ev.title;
         segments[segNow].says = []; segments[segNow].audio = [];
