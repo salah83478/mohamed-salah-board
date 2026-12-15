@@ -357,7 +357,9 @@ ACAD_SYSTEM_COMPACT = (
     'الشكل: {{"title":"...","language":"ar","steps":[{{"say":"كلام بصوت عالي بالمصري","draw":[{{"type":"heading","text":"..."}}]}}]}}\n'
     "الدرس: {lesson}\n"
     "بالظبط 5 steps، كل step جملتين و2 blocks. استخدم heading و bullets و keybox و equation أو flow "
-    "حسب الدرس. الجزء الأخير فيه correction و keybox. ممنوع أي كلام حوالين الـ JSON."
+    "حسب الدرس. الجزء الأخير فيه correction و keybox. "
+    "ولو الدرس عن علاقة بين كميتين لازم block من نوع graph بنص اسم العلاقة، ده إجباري. "
+    "ممنوع أي كلام حوالين الـ JSON."
 )
 
 WHOLE_SYSTEM_COMPACT = (
