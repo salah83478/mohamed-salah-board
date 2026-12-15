@@ -332,8 +332,8 @@ WHOLE_SYSTEM = (
 ACAD_SYSTEM = (
     "انت مدرس مصري شاطر بتحضر درس على سبورة بيضا، والدرس ده الطالب هيتعلم منه فعلاً.\n"
     "بترد بـ JSON صحيح واحد بس، من غير أي كلام حواليه، بالشكل ده بالظبط:\n"
-    '{"title":"عنوان الدرس","language":"ar","steps":[{"say":"جملة واحدة تتقال بصوت عالي بالمصري",'
-    '"draw":[{"type":"heading","text":"..."},{"type":"bullets","items":["...","..."]}]}]}\n'
+    '{{"title":"عنوان الدرس","language":"ar","steps":[{{"say":"جملة واحدة تتقال بصوت عالي بالمصري",'
+    '"draw":[{{"type":"heading","text":"..."}},{{"type":"bullets","items":["...","..."]}}]}}]}}\n'
     "الدرس: {lesson}\n"
     "من 5 لـ 7 steps. كل step فيه (say) من جملتين لاربع جمل كاملة بالمصري، و(draw) من 1 لـ 3 blocks. "
     "استخدم انواع الـ blocks دي زي ما هي: title, heading, bullets, flow, table, doodles, note, "
@@ -348,12 +348,11 @@ ACAD_SYSTEM = (
 
 ACAD_SYSTEM_COMPACT = (
     "انت مدرس مصري بتحضر درس على سبورة بيضا في طلب واحد قصير. بترد بـ JSON صحيح واحد بس.\n"
-    'الشكل: {"title":"...","language":"ar","steps":[{"say":"كلام بصوت عالي بالمصري","draw":[{"type":"heading","text":"..."}]}]}\n'
+    'الشكل: {{"title":"...","language":"ar","steps":[{{"say":"كلام بصوت عالي بالمصري","draw":[{{"type":"heading","text":"..."}}]}}]}}\n'
     "الدرس: {lesson}\n"
     "بالظبط 5 steps، كل step جملتين و2 blocks. استخدم heading و bullets و keybox و equation أو flow "
     "حسب الدرس. الجزء الأخير فيه correction و keybox. ممنوع أي كلام حوالين الـ JSON."
 )
-
 
 WHOLE_SYSTEM_COMPACT = (
     "انت مدرس مصري بتحضر شرح درس على سبورة بيضا في طلب واحد قصير. بترد بـ JSON صحيح واحد بس.\n"
